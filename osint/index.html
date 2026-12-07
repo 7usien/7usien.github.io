@@ -21,6 +21,11 @@ th { background:#162238; color:var(--gold); font-weight:600; }
 tr:last-child td { border-bottom:none; }
 a { color:#8fb8ff; word-break:break-all; }
 footer { color:var(--mute); font-size:13px; margin-top:28px; }
+.filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 4px; }
+.filters .flabel { color:var(--mute); font-size:13px; margin-left:4px; }
+.filters button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px;
+  padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }
+.filters button.on { border-color:var(--gold); color:var(--gold); }
 </style>
 </head>
 <body>
@@ -39,7 +44,7 @@ footer { color:var(--mute); font-size:13px; margin-top:28px; }
 <p>التصنيف داخل القطع: عسكري 8 · دبلوماسي 4 · تقدير 1 · اقتصادي 1 · سياسي 1 · كوارث 1 · إنساني 1. مصر: صفان من ب–هـ (مؤتمر عمّان، الأرصاد).</p>
 <hr>
 <h2>فلتر بلد / نوع</h2>
-<table><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
+<table data-filters="0,1"><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
 <tr><td>أمريكا / إيران / عُمان</td><td>عسكري</td><td><strong>محدَّث</strong></td><td>القيادة المركزية الأمريكية تقرّ بأن مقاتلة F-16 التي سقطت قرب هرمز الجمعة أُسقطت بـ«استهداف خاطئ» من طائرة أمريكية أخرى، بعد أن كانت الرواية الإيرانية تتحدث عن صاروخ أطلقته طائرة أمريكية</td><td>بيان رسمي (ويُقيَّم كنتيجة تحقيق أولية)</td></tr>
 <tr><td>إيران / هرمز</td><td>عسكري</td><td>جديد</td><td>الحرس الثوري يعلن تعرض خمس ناقلات لانفجارات وحرائق شرق المضيق أثناء نقل شحنات بين ناقلات، ويصفها بأنها «مخالفة»</td><td>ادعاء طرف</td></tr>
 <tr><td>أمريكا / إيران / هرمز</td><td>عسكري</td><td>جديد</td><td>الجيش الأمريكي يقول إنه عطّل ناقلة حاولت كسر الحصار الإيراني، فيما تتعثر المحادثات حول المضيق</td><td>بيان طرف (CNBC)</td></tr>
@@ -168,5 +173,39 @@ footer { color:var(--mute); font-size:13px; margin-top:28px; }
 <p><em>إحاطة OSINT تُنشر على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></em></p>
 <footer>منشور على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></footer>
 </div>
+<script>
+document.querySelectorAll('table[data-filters]').forEach(function(t){
+  var cols = t.dataset.filters.split(',').map(Number);
+  var rows = [].slice.call(t.tBodies[0].rows);
+  var active = {};
+  function tokens(cell){ return cell.textContent.split('/').map(function(x){return x.trim();}).filter(Boolean); }
+  function apply(){
+    rows.forEach(function(r){
+      var ok = cols.every(function(c){ return !active[c] || tokens(r.cells[c]).indexOf(active[c]) >= 0; });
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  cols.forEach(function(col){
+    var seen = [];
+    rows.forEach(function(r){ tokens(r.cells[col]).forEach(function(v){ if(seen.indexOf(v) < 0) seen.push(v); }); });
+    var bar = document.createElement('div'); bar.className = 'filters';
+    var lab = document.createElement('span'); lab.className = 'flabel';
+    lab.textContent = t.tHead.rows[0].cells[col].textContent.trim() + ':';
+    bar.appendChild(lab);
+    ['الكل'].concat(seen).forEach(function(v, i){
+      var b = document.createElement('button'); b.textContent = v;
+      if (i === 0) b.classList.add('on');
+      b.onclick = function(){
+        [].forEach.call(bar.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        active[col] = (i === 0) ? null : v;
+        apply();
+      };
+      bar.appendChild(b);
+    });
+    t.parentNode.insertBefore(bar, t);
+  });
+});
+</script>
 </body>
 </html>
