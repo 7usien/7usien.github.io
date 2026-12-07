@@ -3,400 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>إحاطة السبت 5 كانون الأول/ديسمبر 2026</title>
+  <title>إحاطة الاثنين 7 كانون الأول/ديسمبر 2026</title>
   <style>
-    :root {
-      --bg: #0b1220; --panel: #121a2b; --line: #243049; --ink: #e8eef8;
-      --mute: #93a0b8; --gold: #d4b36a; --up: #3dd68c; --down: #f07178;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
-      line-height: 1.65; }
-    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
-    header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; }
-    .kicker { color: var(--gold); font-size: 12px; letter-spacing: .12em; }
-    h1 { margin: 6px 0 8px; font-size: 28px; font-weight: 700; }
-    .meta { color: var(--mute); font-size: 14px; }
-    h2 { font-size: 18px; margin: 28px 0 12px; color: var(--gold); }
-    h3 { font-size: 15px; margin: 16px 0 8px; }
-    p, li { font-size: 15px; }
-    .note { color: var(--mute); font-size: 13px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-    .kpi b { display: block; font-size: 22px; margin-top: 4px; }
-    .up { color: var(--up); } .down { color: var(--down); }
-    ol.windows { padding-right: 18px; } ol.windows li { margin-bottom: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
-    th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); }
-    th { background: #162238; color: var(--gold); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
-    .chip { background: var(--panel); border: 1px solid var(--line); color: var(--ink);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
-    .chip.on { background: var(--gold); color: #0b1220; font-weight: 600; border-color: var(--gold); }
-    .story { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 8px; }
-    .story .tag { font-size: 11px; color: var(--gold); }
-    footer { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 14px;
-      font-size: 12px; color: var(--mute); text-align: center; }
-    #filterMeta { font-size: 12px; color: var(--mute); margin-bottom: 8px; }
-    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr !important; } }
-  </style>
+:root { --bg:#0b1220; --panel:#121a2b; --line:#243049; --ink:#e8eef8; --mute:#93a0b8; --gold:#d4b36a; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif; line-height:1.7; }
+.wrap { width:min(1080px, calc(100% - 32px)); margin:0 auto; padding:28px 0 56px; }
+h1 { font-size:28px; margin:6px 0 10px; }
+h2 { font-size:18px; margin:28px 0 12px; color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:6px; }
+p, li { font-size:15px; }
+hr { border:none; border-top:1px solid var(--line); margin:22px 0; }
+table { width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border-radius:12px;
+  overflow:hidden; margin:10px 0 16px; }
+th, td { padding:8px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#162238; color:var(--gold); font-weight:600; }
+tr:last-child td { border-bottom:none; }
+a { color:#8fb8ff; word-break:break-all; }
+footer { color:var(--mute); font-size:13px; margin-top:28px; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">OSINT · المرصد الإخباري والاستراتيجي المفتوح</div>
-      <h1>إحاطة السبت 5 كانون الأول/ديسمبر 2026</h1>
-      <div class="meta">وقت القطع: 11:00 بتوقيت الرياض (08:00 UTC) · مقارنة مع إحاطة الخميس 3 كانون الأول · رصد مستقل متعدد المصادر</div>
-    </header>
-
-    <h2>رؤى القطع</h2>
-    <div class="kpis">
-      <div class="kpi">الأخبار الفريدة<b>29</b><span class="note">مصنفة بالملفات ب–هـ</span></div>
-      <div class="kpi">المصادر الموثقة<b>28</b><span class="note">وكالات + مهنية + رصد</span></div>
-      <div class="kpi">الدول المغطاة<b>23</b><span class="note">مصر مدرجة من الأخبار</span></div>
-      <div class="kpi">الخبر المهيمن<b style="font-size: 15px; margin-top: 6px;">سقوط مقاتلة F-16 بهرمز واعتراضات الرياض وبيان مفاوضات أوكرانيا</b><span class="note">هرمز والرياض وأوكرانيا</span></div>
-    </div>
-    <p class="note" style="margin-top: 10px;">التصنيف داخل القطع: دبلوماسي 8 · عسكري 7 · اقتصادي 5 · كوارث 4 · سياسي 3 · إنساني 1 · قانوني 1. المصادر المعتمدة تشمل: بي بي سي (894.7 م)، نيويورك تايمز (592.6 م)، سي إن إن (357.7 م)، الجزيرة (86.7 م وفق إحصاء أيار 2026 Press Gazette). رصد (شبكة حرة): فُحصت دون بند جديد في 4–5 ديسمبر.</p>
-
-    <h2>الأسواق — لقطة السبت 5 كانون الأول/ديسمبر</h2>
-    <p class="note">أسواق السلع العالمية مغلقة في عطلة نهاية الأسبوع بعد إغلاق الجمعة 4 ديسمبر؛ والسوق السعودية (تاسي) في عطلة أسبوعية بعد إغلاق الخميس 3 ديسمبر.</p>
-    <table>
-      <thead>
-        <tr><th>الأصل</th><th>السعر</th><th>التغير</th><th>الوقت</th><th>المصدر</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>برنت (عقود شباط/فبراير 2027)</td><td><b>91.47</b> دولاراً</td><td class="down">−1.47 (−1.58٪)</td><td>إغلاق الجمعة 04/12 (لقطة 08:02 UTC / 11:02 الرياض)</td><td>Investing.com / ICE</td></tr>
-        <tr><td>غرب تكساس (WTI)</td><td><b>83.07</b> دولاراً</td><td class="down">−1.29 (−1.53٪)</td><td>إغلاق الجمعة 04/12 (لقطة 08:02 UTC / 11:02 الرياض)</td><td>Investing.com / NYMEX</td></tr>
-        <tr><td>الذهب (أوقية فورية XAU/USD)</td><td><b>3,795.15</b> دولاراً</td><td class="up">+61.59 (+1.65٪)</td><td>إغلاق الجمعة 04/12 (لقطة 08:02 UTC / 11:02 الرياض)</td><td>Investing.com (Spot XAU/USD)</td></tr>
-        <tr><td>تاسي (مؤشر السوق السعودي)</td><td><b>10,223.76</b> نقطة</td><td class="up">+15.22 (+0.15٪)</td><td>آخر إغلاق: الخميس 3 ديسمبر (لقطة 11:02 الرياض السبت 5 ديسمبر)</td><td>تداول السعودية (صعود 120، هبوط 135، ثبات 18، سيولة 2.9 مليار)</td></tr>
-      </tbody>
-    </table>
-
-    <div class="two-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-      <div>
-        <h3 style="color: var(--up);">تاسي — أفضل 10 ارتفاعاً (إغلاق الخميس 3 ديسمبر)</h3>
-        <table>
-          <thead><tr><th>الشركة</th><th>السعر</th><th>الارتفاع</th></tr></thead>
-          <tbody>
-            <tr><td>تنمية (2281)</td><td>54.10</td><td class="up">+9.96٪ (+4.90)</td></tr>
-            <tr><td>إنتاج (2287)</td><td>20.66</td><td class="up">+9.02٪ (+1.71)</td></tr>
-            <tr><td>أمانة للتأمين (8310)</td><td>5.24</td><td class="up">+4.59٪ (+0.23)</td></tr>
-            <tr><td>العربية (4071)</td><td>46.20</td><td class="up">+4.52٪ (+2.00)</td></tr>
-            <tr><td>الكثيري (3008)</td><td>9.46</td><td class="up">+3.96٪ (+0.36)</td></tr>
-            <tr><td>حديد وطني (1325)</td><td>3.09</td><td class="up">+3.69٪ (+0.11)</td></tr>
-            <tr><td>سلامة (8050)</td><td>6.47</td><td class="up">+3.35٪ (+0.21)</td></tr>
-            <tr><td>الكابلات السعودية (2110)</td><td>202.10</td><td class="up">+3.11٪ (+6.10)</td></tr>
-            <tr><td>دي بي اس (7205)</td><td>10.46</td><td class="up">+2.75٪ (+0.28)</td></tr>
-            <tr><td>رتال (4322)</td><td>6.66</td><td class="up">+2.46٪ (+0.16)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <h3 style="color: var(--down);">تاسي — أكثر 10 تراجعاً (إغلاق الخميس 3 ديسمبر)</h3>
-        <table>
-          <thead><tr><th>الشركة</th><th>السعر</th><th>التراجع</th></tr></thead>
-          <tbody>
-            <tr><td>عزم (7211)</td><td>31.72</td><td class="down">−5.65٪ (−1.90)</td></tr>
-            <tr><td>صدر (1832)</td><td>2.10</td><td class="down">−4.11٪ (−0.09)</td></tr>
-            <tr><td>التعاونية (8010)</td><td>92.05</td><td class="down">−4.06٪ (−3.90)</td></tr>
-            <tr><td>الصناعات الكهربائية (1303)</td><td>10.43</td><td class="down">−2.34٪ (−0.25)</td></tr>
-            <tr><td>جاهز (6017)</td><td>8.02</td><td class="down">−2.31٪ (−0.19)</td></tr>
-            <tr><td>قو للإتصالات (7040)</td><td>74.90</td><td class="down">−1.96٪ (−1.50)</td></tr>
-            <tr><td>ذيب (4261)</td><td>17.16</td><td class="down">−1.94٪ (−0.34)</td></tr>
-            <tr><td>كاتريون (6004)</td><td>53.60</td><td class="down">−1.74٪ (−0.95)</td></tr>
-            <tr><td>سال (4263)</td><td>170.00</td><td class="down">−1.68٪ (−2.90)</td></tr>
-            <tr><td>تالكو (4143)</td><td>29.68</td><td class="down">−1.66٪ (−0.50)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <h2>أ) خمس نوافذ فقط</h2>
-    <ol class="windows">
-      <li><b>سقوط مقاتلة F-16 أمريكية في مضيق هرمز وإنقاذ طيارها بقارب مسيّر:</b> سقطت مقاتلة أمريكية من طراز F-16 قرب سواحل عُمان يوم الجمعة وأنقذ طيارها قارب أمريكي مسيّر، وسط ترجيح أمريكي لإصابتها بصاروخ أرض-جو ونفي ترامب معرفة السبب القطعي مقابل مزاعم إيرانية بإسقاطها أو سقوطها بنيران صديقة (رويترز / بي بي سي / فرانس 24 عربي / سنتكوم).</li>
-      <li><b>اعتراضات متجددة نحو الرياض وإطلاق عملة 300 ريال بوليمر في السعودية:</b> دفاعات التحالف تعترض وتدمر مسيّرة حوثية باتجاه الرياض صباح السبت غداة اعتراض صاروخ كروز وباليستي، بالتوازي مع إعلان البنك المركزي السعودي «ساما» إصدار ورقة 300 ريال بوليمر وجنيهين ذهبيين تذكاريين بذكرى التأسيس الـ300 (واس / التحالف / سبق / بي بي سي عربي).</li>
-      <li><b>بيان أوروبي وأطلسي وأوكراني مشترك لمفاوضات السلام وانفجار ساروف النووي الروسي:</b> الاتحاد الأوروبي والناتو وأوكرانيا ومجموعة E5 يطالبون موسكو بتحديد موعد لمفاوضات سلام بعد مشاورات مع المبعوثين الأمريكيين، بالتزامن مع مقتل 5 أشخاص بانفجار بمركز ساروف النووي الروسي دون تسرب إشعاعي وتأكيد كييف خفض التنقيب النفطي الروسي 8٪ (أ ب / أ ف ب / رويترز / بي بي سي عربي / الوكالة الدولية).</li>
-      <li><b>مواجهات «جمعة الغضب» في بيروت واستهداف مسلحين بجنوب سوريا:</b> تجددت الاشتباكات بين مناصري حزب الله وقوى الأمن قرب السراي الحكومي ببيروت لليوم الرابع رفضاً لإحالة ملف المتفجرات للمجلس العدلي وسط تهديدات وفيق صفا، بينما أعلنت إسرائيل مقتل 4 مسلحين بالمنطقة العازلة جنوب سوريا إثر إسقاط مسيرة (بي بي سي عربي / أ ف ب / رويترز / الجزيرة).</li>
-      <li><b>انطلاق منتدى الدوحة وعودة الطيران المصري السوري وسط نوة قاسم بالإسكندرية:</b> افتتح منتدى الدوحة الـ24 بمشاركة إقليمية بينها وزير الخارجية المصري عقب مباحثاته في مسقط، وتزامن ذلك مع استئناف الطيران المنتظم بين مصر وسوريا بعد 14 عاماً وتعطيل الدراسة في 3 محافظات مصرية بسبب نوة قاسم (الجزيرة / يورونيوز عربي / SIS / المصري اليوم).</li>
-    </ol>
-
-    <h2>فلتر البلد والنوع</h2>
-    <div class="chips" id="countryChips">
-      <button class="chip on" data-country="all">الكل</button>
-      <button class="chip" data-country="أمريكا">أمريكا</button>
-      <button class="chip" data-country="أوروبا">أوروبا</button>
-      <button class="chip" data-country="أوكرانيا">أوكرانيا</button>
-      <button class="chip" data-country="إسرائيل">إسرائيل</button>
-      <button class="chip" data-country="إيران">إيران</button>
-      <button class="chip" data-country="الأمم المتحدة">الأمم المتحدة</button>
-      <button class="chip" data-country="الخليج">الخليج</button>
-      <button class="chip" data-country="السعودية">السعودية</button>
-      <button class="chip" data-country="الصين">الصين</button>
-      <button class="chip" data-country="الوكالة الدولية">الوكالة الدولية</button>
-      <button class="chip" data-country="اليمن">اليمن</button>
-      <button class="chip" data-country="باكستان">باكستان</button>
-      <button class="chip" data-country="بريطانيا">بريطانيا</button>
-      <button class="chip" data-country="تاسي">تاسي</button>
-      <button class="chip" data-country="روسيا">روسيا</button>
-      <button class="chip" data-country="سوريا">سوريا</button>
-      <button class="chip" data-country="سويسرا">سويسرا</button>
-      <button class="chip" data-country="عُمان">عُمان</button>
-      <button class="chip" data-country="فرنسا">فرنسا</button>
-      <button class="chip" data-country="فلسطين">فلسطين</button>
-      <button class="chip" data-country="قطر">قطر</button>
-      <button class="chip" data-country="لبنان">لبنان</button>
-      <button class="chip" data-country="مصر">مصر</button>
-    </div>
-    <div class="chips" id="typeChips">
-      <button class="chip on" data-type="all">الكل</button>
-      <button class="chip" data-type="دبلوماسي">دبلوماسي</button>
-      <button class="chip" data-type="عسكري">عسكري</button>
-      <button class="chip" data-type="اقتصادي">اقتصادي</button>
-      <button class="chip" data-type="كوارث">كوارث</button>
-      <button class="chip" data-type="سياسي">سياسي</button>
-      <button class="chip" data-type="إنساني">إنساني</button>
-      <button class="chip" data-type="قانوني">قانوني</button>
-    </div>
-    <div id="filterMeta">29 من 29 خبراً</div>
-
-    <div id="feed">
-      <div class="story" data-type="عسكري" data-countries="أمريكا إيران عُمان">
-        <div class="tag">أمريكا / إيران / عُمان · عسكري · جديد · رويترز / بي بي سي / فرانس 24 عربي / سي بي إس / العربية (مؤكد رسمي مع روايات متنازعة للسبب)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">سقوط مقاتلة أمريكية من طراز F-16 في مضيق هرمز وإنقاذ طيارها بقارب مسيّر</div>
-        <div style="color: var(--mute); font-size: 13px;">سقطت المقاتلة الأمريكية قبالة سواحل عُمان يوم الجمعة وأنقذ طيارها قارب مسيّر أمريكي (Saronic Corsair)؛ وأكد ترامب سلامة الطيار دون حسم السبب مقابل ترجيح سي بي إس لإصابتها بصاروخ أرض-جو ومزاعم إيرانية متضاربة بإسقاطها أو سقوطها بنيران صديقة.</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="أمريكا إيران الخليج">
-        <div class="tag">أمريكا / إيران / الخليج · عسكري · محدَّث · سنتكوم / رويترز / سي إن إن عربي / UKMTO (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">سنتكوم تنشر فيديو تدمير زورق إيراني مسيّر لزرع الألغام وتؤكد عبور 4,000 سفينة</div>
-        <div style="color: var(--mute); font-size: 13px;">أعلنت القيادة المركزية الأمريكية تدمير مسيرة بحرية أُطلقت من السواحل الإيرانية لمحاولة تلغيم مضيق هرمز، مؤكدة عبور أكثر من 4,000 سفينة تجارية تحت الحماية الأمريكية رغم تحذيرات UKMTO.</div>
-      </div>
-      <div class="story" data-type="سياسي" data-countries="إيران أمريكا إسرائيل">
-        <div class="tag">إيران / أمريكا / إسرائيل · سياسي · جديد · يورونيوز عربي / فرانس 24 (تصريحات وتقارير إعلامية)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">ترامب يلمح لاحتمال توجيه ضربة إسرائيلية لإيران وسط تعثر الصفقات العلنية</div>
-        <div style="color: var(--mute); font-size: 13px;">أشار الرئيس الأمريكي دونالد ترامب إلى احتمال تحرك إسرائيلي ضد إيران بالتزامن مع تواصل الضغوط الإسرائيلية على واشنطن لتوسيع بنك الأهداف الإيراني.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="إيران باكستان أمريكا">
-        <div class="tag">إيران / باكستان / أمريكا · دبلوماسي · جديد · الجزيرة / إنديان إكسبرس / وول ستريت جورنال (مؤكد رسمي ودبلوماسي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">باكستان تدعو واشنطن وطهران لمحادثات في إسلام آباد وبزشكيان يعلن الانفتاح على الحل السلمي</div>
-        <div style="color: var(--mute); font-size: 13px;">وجهت إسلام آباد دعوة رسمية للولايات المتحدة وإيران لبدء حوار خفض التصعيد، فيما أكد الرئيس الإيراني مسعود بزشكيان الانفتاح على تسوية سلمية مع التمسك بحق الدفاع عن النفس واستمرار قناة مسقط.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="قطر الخليج إيران">
-        <div class="tag">قطر / الخليج / إيران · دبلوماسي · جديد · الجزيرة / يورونيوز عربي / منتدى الدوحة (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">انطلاق منتدى الدوحة 2026 بمشاركة إقليمية وقطر تؤكد ثبات نهج الوساطة</div>
-        <div style="color: var(--mute); font-size: 13px;">بدأت أعمال النسخة الرابعة والعشرين من منتدى الدوحة بمشاركة وفود دولية وممثلين عن إيران ومصر، وأكد رئيس الوزراء وزير الخارجية القطري أن الوساطة ركن ثابت في السياسة القطرية لاحتواء أزمات الخليج وغزة.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="أوروبا أمريكا أوكرانيا روسيا">
-        <div class="tag">أوروبا / أمريكا / أوكرانيا / روسيا · دبلوماسي · جديد · أ ب / أ ف ب / يورونيوز / كييف إندبندنت (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">بيان مشترك للاتحاد الأوروبي والناتو وأوكرانيا ومجموعة E5 يدعو موسكو لموعد مفاوضات سلام</div>
-        <div style="color: var(--mute); font-size: 13px;">طالبت الدول الأوروبية الخمس الكبرى والاتحاد الأوروبي والناتو وكييف روسيا بالموافقة على موعد لبدء المفاوضات دون تأخير عقب مشاورات مع المبعوثين الأمريكيين ستيف ويتكوف وجاريد كوشنر حول الضمانات الأمنية.</div>
-      </div>
-      <div class="story" data-type="كوارث" data-countries="روسيا أوكرانيا الوكالة الدولية">
-        <div class="tag">روسيا / أوكرانيا / الوكالة الدولية · كوارث · جديد · بي بي سي عربي / رويترز / الوكالة الدولية / الوسط (مؤكد رسمي ودولي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">مقتل 5 أشخاص بانفجار مركز ساروف النووي الروسي وموسكو تؤكد عدم تسرب الإشعاع</div>
-        <div style="color: var(--mute); font-size: 13px;">أبلغت موسكو الوكالة الدولية للطاقة الذرية أن الانفجار الذي أودى بحياة 5 عمال في مدينة ساروف وقع أثناء تجربة متفجرات تقليدية دون أثر إشعاعي، فيما نفى زيلينسكي أي صلة لأوكرانيا بالحادث.</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="أوكرانيا روسيا">
-        <div class="tag">أوكرانيا / روسيا · عسكري · محدَّث · الجزيرة / أ ب / تقارير أوروبية (مؤكد وتقارير ميدانية)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">تواصل القصف على مدن أوكرانية وكييف تعلن خفض التنقيب النفطي الروسي بنسبة 8٪</div>
-        <div style="color: var(--mute); font-size: 13px;">تستمر الهجمات الروسية بالصواريخ والمسيرات على كييف وشبكات الكهرباء، بالتوازي مع إعلان الخارجية الأوكرانية أن الضربات بعيدة المدى أجبرت روسيا على خفض التنقيب النفطي 8٪ في 2026 ورصد توسع قواعد قرب فنلندا.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="أوروبا روسيا فرنسا بريطانيا">
-        <div class="tag">أوروبا / روسيا / فرنسا / بريطانيا · دبلوماسي · جديد · يورونيوز / الحرة / رويترز (تقارير دبلوماسية)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">توتر دبلوماسي حول تسريب مكالمة غربية مزعومة واستدعاء سفراء روسيا بأوروبا</div>
-        <div style="color: var(--mute); font-size: 13px;">احتدت الخلافات بين موسكو وباريس ولندن بعد تداول نص مكالمة مسربة نفاها الاتحاد الأوروبي، بالتوازي مع استدعاء دول أوروبية لسفراء روسيا احتجاجاً على تضرر مقار دبلوماسية في كييف.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="سويسرا أوروبا روسيا">
-        <div class="tag">سويسرا / أوروبا / روسيا · دبلوماسي · مستمر · رويترز / أ ب (تقارير دبلوماسية)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">استمرار جمود اجتماعات منظمة الأمن والتعاون في أوروبا (OSCE)</div>
-        <div style="color: var(--mute); font-size: 13px;">تواصل لقاءات المنظمة مواجهة انسداد حول هيكل القيادة وآليات التعاون نتيجة الانقسام الحاد بين روسيا والغرب بشأن الحرب في أوكرانيا.</div>
-      </div>
-      <div class="story" data-type="اقتصادي" data-countries="أوروبا">
-        <div class="tag">أوروبا · اقتصادي · جديد · يورونيوز عربي (تقارير مهنية)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">تحذيرات أوروبية من مخاطر انقطاع الكهرباء بالطاقة النظيفة والحاجة لـ2.5 مليار يورو</div>
-        <div style="color: var(--mute); font-size: 13px;">أشارت تقارير أوروبية إلى ارتفاع احتمالات انقطاع الكهرباء خلال التحول للطاقة النظيفة ما لم تُضخ استثمارات بنحو 2.5 مليار يورو، بالتوازي مع تحذيرات بولندية من اعتماد أوروبا الفضائي على «سبيس إكس».</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="السعودية اليمن">
-        <div class="tag">السعودية / اليمن · عسكري · محدَّث · واس / التحالف / سبق / العربية / أ ف ب (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">التحالف يعترض مسيّرة حوثية نحو الرياض صباح السبت غداة اعتراض صاروخ باليستي وكروز</div>
-        <div style="color: var(--mute); font-size: 13px;">أعلن اللواء الركن تركي المالكي اعتراض وتدمير طائرة مسيّرة باتجاه الرياض صباح السبت إثر اعتراضات سابقة لصواريخ باليستية وطوافة، مع تعليق وجيز بمطار الملك خالد قبل استئناف الحركة وتوعد برد حازم.</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="اليمن السعودية">
-        <div class="tag">اليمن / السعودية · عسكري · مستمر · إعلام الحوثيين / بي بي سي عربي / آسيا نيوز (ادعاء طرف قيد التحقق)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">مزاعم حوثية بهجمات في العمق السعودي وسط تفاقم النزوح الداخلي باليمن</div>
-        <div style="color: var(--mute); font-size: 13px;">يروج إعلام الحوثيين لعمليات صاروخية ومسيرة داخل المملكة دون تأكيد محايد لحجم الأضرار، بينما رصدت تقارير دولية تصاعد موجات النزوح الداخلي باليمن بفعل المواجهات.</div>
-      </div>
-      <div class="story" data-type="اقتصادي" data-countries="السعودية">
-        <div class="tag">السعودية · اقتصادي · جديد · واس / ساما / بي بي سي عربي / سبق / العربية (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">«ساما» يطلق عملة 300 ريال بوليمر وجنيهين من الذهب البنفسجي والأصفر بذكرى التأسيس الـ300</div>
-        <div style="color: var(--mute); font-size: 13px;">بمبادرة من ولي العهد الأمير محمد بن سلمان، يصدر البنك المركزي السعودي ورقة 300 ريال من البوليمر للتداول وإصدارين تذكاريين من الجنيه العربي السعودي (ذهب بنفسجي نادر هو الأول عالمياً وأصفر عيار 24) وتُطرح الجنيهات في 22 فبراير.</div>
-      </div>
-      <div class="story" data-type="اقتصادي" data-countries="السعودية تاسي">
-        <div class="tag">السعودية / تاسي · اقتصادي · محدَّث · تداول السعودية / أرقام / مباشر (مؤكد سوقي إغلاق)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">تاسي يغلق الخميس 3 ديسمبر عند 10,223.76 نقطة (+0.15٪) بمكاسب أسبوعية 3.02٪</div>
-        <div style="color: var(--mute); font-size: 13px;">أنهى المؤشر السعودي آخر جلسة قبل العطلة الأسبوعية مرتفعاً 15.22 نقطة بسيولة قاربت 2.9 مليار ريال، مع صعود 120 شركة بصدارة تنمية (+9.96٪) وهبوط 135 شركة بصدارة عزم (−5.65٪).</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="السعودية اليمن الأمم المتحدة">
-        <div class="tag">السعودية / اليمن / الأمم المتحدة · دبلوماسي · مستمر · واس / عرب نيوز / الجزيرة (مؤكد رسمي ودولي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">استمرار التحرك السعودي بمجلس الأمن لتصنيف الحوثي منظمة إرهابية وتحذيرات غروندبرغ</div>
-        <div style="color: var(--mute); font-size: 13px;">تواصل الرياض مطالبتها مجلس الأمن بتدابير رادعة وتصنيف الجماعة إرهابية، بالتزامن مع تحذير المبعوث الأممي هانس غروندبرغ من اتساع دوامة التصعيد الميداني والإنساني.</div>
-      </div>
-      <div class="story" data-type="اقتصادي" data-countries="السعودية">
-        <div class="tag">السعودية · اقتصادي · مستمر · ستاندرد آند بورز غلوبال / الجزيرة (مؤكد اقتصادي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">استمرار نمو القطاع الخاص غير النفطي السعودي بدعم الطلب المحلي</div>
-        <div style="color: var(--mute); font-size: 13px;">تظهر قراءات مؤشر مديري المشتريات مواصلة القطاع غير النفطي بالمملكة تسجيل نمو إيجابي متماسك رغم تباطؤ نسبي في طلبيات التصدير.</div>
-      </div>
-      <div class="story" data-type="كوارث" data-countries="السعودية">
-        <div class="tag">السعودية · كوارث · مستمر · المركز الوطني للأرصاد / سبق (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">الأرصاد والمنصة الوطنية للإنذار المبكر تواصلان التنبيهات الجوية بالمملكة</div>
-        <div style="color: var(--mute); font-size: 13px;">يستمر إصدار التنبيهات الجوية عبر المركز الوطني للأرصاد ومنصة الإنذار المبكر لمتابعة تقلبات الطقس والأمطار في عدد من المناطق.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="مصر عُمان قطر">
-        <div class="tag">مصر / عُمان / قطر · دبلوماسي · جديد · الهيئة العامة للاستعلامات / إيجيبشن غازيت (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">وزير الخارجية المصري يبحث في مسقط أمن الملاحة وإيران قبل توجهه لمنتدى الدوحة</div>
-        <div style="color: var(--mute); font-size: 13px;">أجرى بدر عبد العاطي مباحثات مع نظيره العُماني بدر البوسعيدي حول أمن الملاحة وأزمتي إيران واليمن والتحضير للجنة المشتركة مطلع 2027، ثم انتقل إلى الدوحة للمشاركة بمنتدى الدوحة 2026.</div>
-      </div>
-      <div class="story" data-type="دبلوماسي" data-countries="مصر سوريا">
-        <div class="tag">مصر / سوريا · دبلوماسي · جديد · إيجيبت توداي / تقارير إعلامية مصرية (مؤكد رسمي وملاحي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">استئناف الرحلات الجوية المنتظمة بين مصر وسوريا بعد توقف نحو 14 عاماً</div>
-        <div style="color: var(--mute); font-size: 13px;">هبطت رحلات إير كايرو ومصر للطيران في مطار دمشق الدولي يومي 3 و4 ديسمبر تلاها انطلاق رحلات الخطوط الجوية السورية يوم السبت 5 ديسمبر إيذاناً بعودة الربط الجوي المنتظم.</div>
-      </div>
-      <div class="story" data-type="كوارث" data-countries="مصر">
-        <div class="tag">مصر · كوارث · جديد · المصري اليوم / العربي الجديد (شبكة حرة) (مؤكد محلي وميداني)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">«نوة قاسم» تعطل الدراسة في الإسكندرية والبحيرة وكفر الشيخ مع حوادث عقارات</div>
-        <div style="color: var(--mute); font-size: 13px;">أدت الأمطار الغزيرة والعواصف إلى تعطيل الدراسة اليوم السبت وتحويلها للتعليم الإلكتروني بالمحافظات الساحلية الثلاث، وسط تسجيل انهيار منزل بأسوان وتصدع شرفة عقار بالورديان بالإسكندرية.</div>
-      </div>
-      <div class="story" data-type="اقتصادي" data-countries="مصر">
-        <div class="tag">مصر · اقتصادي · محدَّث · المصري اليوم / المركزي المصري / تقارير اقتصادية (مؤكد رسمي واقتصادي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">استقرار الدولار عند 53.86–54.00 جنيهاً بالمركزي وتعديل سعر ضمان القمح وجولات تعدين بلندن</div>
-        <div style="color: var(--mute); font-size: 13px;">تماسك سعر الصرف في البنوك الكبرى حول 53.87 للشراء و53.97 للبيع بعطلة السبت، بالتزامن مع رفع سعر ضمان القمح المحلي لما يعادل 51–53 دولاراً للأردب ومباحثات في لندن لجذب كبرى شركات التعدين.</div>
-      </div>
-      <div class="story" data-type="سياسي" data-countries="لبنان إيران">
-        <div class="tag">لبنان / إيران · سياسي · محدَّث · بي بي سي عربي / أ ف ب / الجزيرة (مؤكد ميداني ورسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">مواجهات «جمعة الغضب الشعبي» ببيروت لليوم الرابع وتهديد وفيق صفا بشأن سلاح الحزب</div>
-        <div style="color: var(--mute); font-size: 13px;">تجددت الاشتباكات بين مناصري حزب الله وقوى الأمن بمحيط السراي الحكومي رفضاً لإحالة ملف المتفجرات للمجلس العدلي، مع تسجيل إصابات بقنبلة يدوية وتهديد وفيق صفا بـ«قطع يد» من يتعرض لعناصر الحزب وسلاحه.</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="سوريا إسرائيل">
-        <div class="tag">سوريا / إسرائيل · عسكري · جديد · بي بي سي عربي / أ ف ب / رويترز (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">إسرائيل تعلن مقتل 4 مسلحين بالمنطقة العازلة جنوب سوريا إثر إسقاط مسيّرة</div>
-        <div style="color: var(--mute); font-size: 13px;">أكد وزير الدفاع الإسرائيلي يسرائيل كاتس إرسال دبابات ومروحيات والقضاء على 4 مسلحين على الأقل في المنطقة العازلة جنوب سوريا بعد إطلاق نار أسقط مسيرة للجيش الإسرائيلي.</div>
-      </div>
-      <div class="story" data-type="إنساني" data-countries="فلسطين إسرائيل بريطانيا">
-        <div class="tag">فلسطين / إسرائيل / بريطانيا · إنساني · محدَّث · الجزيرة / بي بي سي / تقارير إعلامية (مؤكد ميداني ورسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">تفاقم أزمة مخيمات غزة تحت البرد والأمطار وبي بي سي تشكل لجنة مراجعة مستقلة لتغطيتها</div>
-        <div style="color: var(--mute); font-size: 13px;">يواجه النازحون في قطاع غزة أوضاعاً إنسانية قاسية مع البرد والأمطار داخل الخيام، بالتوازي مع إعلان بي بي سي تعيين لجنة مستقلة من 5 أعضاء لمراجعة تغطيتها للنزاع لمدة عام.</div>
-      </div>
-      <div class="story" data-type="عسكري" data-countries="باكستان">
-        <div class="tag">باكستان · عسكري · جديد · فرانس 24 عربي / سكاي نيوز عربية (مؤكد رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">انفصاليون يحتجزون 30 رهينة على الأقل بمنجم ذهب كندي في بلوشستان بباكستان</div>
-        <div style="color: var(--mute); font-size: 13px;">اقتحم مسلحون انفصاليون منجم ذهب تديره شركة كندية في إقليم بلوشستان واحتجزوا 30 رهينة بينهم أجانب، فيما بدأت قوات الكوماندوز الباكستانية عملية أمنية لتحريرهم.</div>
-      </div>
-      <div class="story" data-type="كوارث" data-countries="الصين">
-        <div class="tag">الصين · كوارث · جديد · بي بي سي / إعلام صيني رسمي (مؤكد إعلامي رسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">مقتل 26 شخصاً على الأقل باحتراق شاحنة داخل نفق سريع في مقاطعة فوجيان الصينية</div>
-        <div style="color: var(--mute); font-size: 13px;">تسبب احتراق شاحنة بدخان كثيف احتجز المركبات والركاب داخل نفق «جيكينغ» قرب مدينة فودينغ، ما أسفر عن 22 وفاة في الموقع و4 بالمستشفى وتوقيف السائق للتحقيق.</div>
-      </div>
-      <div class="story" data-type="قانوني" data-countries="أمريكا">
-        <div class="tag">أمريكا · قانوني · جديد · بي بي سي / سي إن إن عربي / رويترز (مؤكد قضائي ورسمي)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">سجن جون بولتون 6 أشهر بقضية وثائق سرية والعليا ترفض وقف إعدام نضال حسن</div>
-        <div style="color: var(--mute); font-size: 13px;">قضت محكمة أمريكية بسجن مستشار الأمن القومي الأسبق 6 أشهر إضافة لغرامة 2.25 مليون دولار، فيما رفضت المحكمة العليا وقف تنفيذ حكم إعدام نضال حسن السبت (أول إعدام عسكري منذ 1961 مع إلغاء البث المباشر).</div>
-      </div>
-      <div class="story" data-type="سياسي" data-countries="أمريكا">
-        <div class="tag">أمريكا · سياسي · جديد · بي بي سي / سكاي نيوز عربية (مؤكد رسمي وبرلماني)</div>
-        <div style="font-weight: 600; margin: 4px 0 2px;">تعيين مايك والتز متحدثاً باسم البيت الأبيض وكشف محضر شهادة رئيس «إنفيديا»</div>
-        <div style="color: var(--mute); font-size: 13px;">عين ترامب سفيره بالأمم المتحدة مايك والتز متحدثاً للبيت الأبيض اعتباراً من 1 يناير، بالتزامن مع نشر محضر جلسة مغلقة بالكونغرس أجاب فيها جنسن هوانغ بـ«لا أتذكر» و«لا أعرف» أكثر من 250 مرة.</div>
-      </div>
-    </div>
-
-    <h2>و) نبض المنصات — ليس خبراً</h2>
-    <h3>إكس (X) — السعودية (GetDayTrends / غير رسمي)</h3>
-    <table>
-      <thead><tr><th></th><th>الموضوع</th><th>السبب</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>#النصر_القادسيه / فينالدوم / رونالدو</td><td>تفاعلات كروية واسعة مع مباريات الدوري السعودي</td></tr>
-        <tr><td>2</td><td>#الجنيه_العربي_السعودي</td><td>تفاعل واسع مع إصدارات «ساما» النقدية بذكرى التأسيس الـ300</td></tr>
-        <tr><td>3</td><td>#الاهلي_الفيصلي / راكان الغامدي / مدحت شلبي</td><td>متابعات رياضية وإعلامية محلية</td></tr>
-        <tr><td>4</td><td>#صباح_الخير / اليوم السبت / #٢٠٣٠_بلا_نقاب66</td><td>تفاعلات صباحية ونقاشات اجتماعية متفرقة</td></tr>
-      </tbody>
-    </table>
-
-    <h3>إكس (X) — مصر (GetDayTrends / غير رسمي)</h3>
-    <table>
-      <thead><tr><th></th><th>الموضوع</th><th>السبب</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>الزمالك / معتمد جمال / عبدالله السعيد</td><td>نقاشات جماهيرية حول أخبار ومباريات نادي الزمالك</td></tr>
-        <tr><td>2</td><td>مضيق هرمز / 5 ديسمبر 2026</td><td>متابعة سقوط المقاتلة الأمريكية والتوترات الإقليمية</td></tr>
-        <tr><td>3</td><td>محمد منير / احمد شريف / شيكو بانزا</td><td>تفاعلات فنية ورياضية في الشارع المصري</td></tr>
-        <tr><td>4</td><td>#اذا_اردت_معرفه_اعداءك / #جمعه_مباركه</td><td>وسوم اجتماعية ودينية لعطلة نهاية الأسبوع</td></tr>
-      </tbody>
-    </table>
-
-    <h3>جوجل — ترند رسمي، 24 ساعة</h3>
-    <table>
-      <thead><tr><th>البلد</th><th>الأعلى</th><th>الحجم</th><th>السبب</th></tr></thead>
-      <tbody>
-        <tr><td>السعودية</td><td>زياد آل الشيخ / king khalid international airport</td><td>+1,000</td><td>متابعة تعليق الملاحة الوجيز بمطار الملك خالد صباحاً وعودة الانتظام</td></tr>
-        <tr><td>السعودية</td><td>طائرة مقاتلة / general dynamics f-16 fighting falcon</td><td>+200</td><td>البحث عن حادثة سقوط مقاتلة F-16 قرب مضيق هرمز</td></tr>
-        <tr><td>السعودية</td><td>طقس / اصاله</td><td>+200 / +100</td><td>متابعات الأحوال الجوية والترفيه</td></tr>
-        <tr><td>مصر</td><td>موت / 2026</td><td>+2,000 / +1,000</td><td>اهتمامات وبحث عام</td></tr>
-        <tr><td>مصر</td><td>رغيف / خبز / قانون التأمين</td><td>+500</td><td>متابعات تسعير القمح والخبز المدعم وتشريعات التأمين</td></tr>
-        <tr><td>مصر</td><td>تعطيل الدراسة غدا</td><td>+200</td><td>متابعات قرارات تعطيل المدارس بسبب «نوة قاسم»</td></tr>
-        <tr><td>أمريكا</td><td>brock purdy 49ers</td><td>+2,000</td><td>أخبار كرة القدم الأمريكية (NFL)</td></tr>
-        <tr><td>أمريكا</td><td>severe weather forecast / mega millions jackpot</td><td>+1,000</td><td>تحذيرات الطقس الشديد وسحب اليانصيب</td></tr>
-        <tr><td>أمريكا</td><td>real estate market / avengers endgame</td><td>+200</td><td>سوق العقارات والترفيه</td></tr>
-      </tbody>
-    </table>
-
-    <h3>رديت وتيك توك ويوتيوب والمنصات الأخرى</h3>
-    <p>واجهة JSON لـReddit أعادت الحجب <code>403 Blocked</code>، وعبر التصفح المباشر تصدرت في <code>r/worldnews</code> موضوعات خفض الضربات الأوكرانية للتنقيب النفطي الروسي 8٪ ونفي زيلينسكي صلة كييف بانفجار ساروف وخيوط المتابعة الحية لأوكرانيا وإيران، وفي <code>r/popular</code> نقاشات أوروبية وعامة بينها البيتكوين. ومن مركز تيك توك الإبداعي (<code>ads.tiktok.com</code> — الولايات المتحدة) تصدرت وسوم: 1) <code>#spotifywrapped</code> (249.6 ألف منشور · 512.7 مليون مشاهدة)، 2) <code>#lunchinmycity</code> (193.5 ألف منشور · 167.1 مليون مشاهدة)، 3) <code>#theapothecarydiaries</code> (39.3 ألف منشور · 38.1 مليون مشاهدة). وعلى يوتيوب استمر زخم <b>YouTube Recap 2026</b> ومحتوى <b>GTA VI</b> دون قائمة ترند رقمية موحدة. فيسبوك وإنستغرام وواتساب وسناب وثريدز وتلغرام ولينكدإن بلا ترتيب عام معلن؛ وحصص استخدامها المعتمدة: فيسبوك 58.1٪، إنستغرام 56.6٪، يوتيوب 56.2٪، واتساب 54.9٪، تيك توك 36.1٪ (وصول إعلاني: يوتيوب 2.77 مليار، تيك توك 2.33، فيسبوك 2.32، إنستغرام 1.96 — DataReportal تشرين الأول 2026 / GWI Q2 2026).</p>
-
-    <h2>ز) التقدير — ليس خبراً (بيوت الخبرة)</h2>
-    <p>تشير قراءات مراكز الفكر (<b>تشاتام هاوس</b> و<b>CSIS</b> و<b>المعهد الدولي للدراسات الاستراتيجية IISS</b>) إلى أن سقوط مقاتلة F-16 أمريكية في مضيق هرمز مع تزامن الاعتراضات المتكررة نحو الرياض والانفجار داخل منشأة ساروف الروسية يرفعان من حساسية خطوط الاحتكاك المباشر، لكنهما يدفعان في الوقت ذاته نحو تنشيط المسارات الوسيطة مثل منتدى الدوحة ومبادرة إسلام آباد وقناة مسقط لمنع الانزلاق إلى مواجهة شاملة غير منضبطة. أما أوروبياً، فيعكس البيان المشترك لمجموعة E5 والاتحاد الأوروبي والناتو بعد المشاورات مع المبعوثين الأمريكيين محاولةً لتوحيد السقف التفاوضي الغربي وإلقاء عبء التوقيت على موسكو قبيل ذروة الشتاء.</p>
-
-    <footer>
-      GitHub Pages · https://7usien.github.io/osint/ · القطع 11:00 الرياض 5 كانون الأول/ديسمبر 2026. رصد فُحصت دون بند جديد. تاسي آخر إغلاق الخميس 3 ديسمبر (السوق في عطلة).
-    </footer>
-  </div>
-  <script>
-    (function () {
-      var type = "all", country = "all";
-      var typeChips = document.getElementById("typeChips");
-      var countryChips = document.getElementById("countryChips");
-      var stories = document.querySelectorAll("#feed .story");
-      var meta = document.getElementById("filterMeta");
-      var total = stories.length;
-      function setOn(group, btn) {
-        group.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); });
-        btn.classList.add("on");
-      }
-      function apply() {
-        var n = 0;
-        stories.forEach(function (el) {
-          var okT = type === "all" || el.getAttribute("data-type") === type;
-          var okC = country === "all" || (" " + el.getAttribute("data-countries") + " ").indexOf(" " + country + " ") !== -1;
-          var show = okT && okC;
-          el.hidden = !show;
-          if (show) n += 1;
-        });
-        meta.textContent = n + " من " + total + " خبراً";
-      }
-      typeChips.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-type]");
-        if (!btn) return;
-        type = btn.getAttribute("data-type");
-        setOn(typeChips, btn);
-        apply();
-      });
-      countryChips.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-country]");
-        if (!btn) return;
-        country = btn.getAttribute("data-country");
-        setOn(countryChips, btn);
-        apply();
-      });
-    })();
-  </script>
+<div class="wrap">
+<h1>إحاطة الاثنين 7 كانون الأول/ديسمبر 2026</h1>
+<p><strong>القطع:</strong> 11:00 بتوقيت الرياض (08:00 UTC)</p>
+<p><strong>المنهج:</strong> وكالات ثم عالمية/عربية مهنية ثم شبكات حرة. كل خبر مرة واحدة. مقارنة مع إحاطة السبت 5 كانون الأول.</p>
+<hr>
+<h2>رؤى القطع</h2>
+<table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>
+<tr><td>عدد الأخبار</td><td><strong>17</strong> صفاً فريداً في الملفات ب–هـ: جديد <strong>14</strong> · محدَّث <strong>1</strong> · مستمر <strong>2</strong></td></tr>
+<tr><td>عدد المصادر</td><td><strong>23</strong> مصدراً فُحص أو اُستشهد به (الفهرس في قسم ح)</td></tr>
+<tr><td>الدول المغطاة</td><td><strong>11:</strong> أمريكا، إيران، قطر، أوكرانيا، روسيا، أوروبا، السعودية، اليمن، الأردن، مصر، الفاتيكان</td></tr>
+<tr><td>الخبر المهيمن عالمياً</td><td><strong>انفجارات وحرائق في ناقلات قرب مضيق هرمز مع مفاوضات متعثرة، وتقرير أمريكي يقرّ بأن مقاتلة F-16 أُسقطت بخطأ من طائرة أمريكية</strong></td></tr>
+</tbody></table>
+<p>التصنيف داخل القطع: عسكري 8 · دبلوماسي 4 · تقدير 1 · اقتصادي 1 · سياسي 1 · كوارث 1 · إنساني 1. مصر: صفان من ب–هـ (مؤتمر عمّان، الأرصاد).</p>
+<hr>
+<h2>فلتر بلد / نوع</h2>
+<table><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
+<tr><td>أمريكا / إيران / عُمان</td><td>عسكري</td><td><strong>محدَّث</strong></td><td>القيادة المركزية الأمريكية تقرّ بأن مقاتلة F-16 التي سقطت قرب هرمز الجمعة أُسقطت بـ«استهداف خاطئ» من طائرة أمريكية أخرى، بعد أن كانت الرواية الإيرانية تتحدث عن صاروخ أطلقته طائرة أمريكية</td><td>بيان رسمي (ويُقيَّم كنتيجة تحقيق أولية)</td></tr>
+<tr><td>إيران / هرمز</td><td>عسكري</td><td>جديد</td><td>الحرس الثوري يعلن تعرض خمس ناقلات لانفجارات وحرائق شرق المضيق أثناء نقل شحنات بين ناقلات، ويصفها بأنها «مخالفة»</td><td>ادعاء طرف</td></tr>
+<tr><td>أمريكا / إيران / هرمز</td><td>عسكري</td><td>جديد</td><td>الجيش الأمريكي يقول إنه عطّل ناقلة حاولت كسر الحصار الإيراني، فيما تتعثر المحادثات حول المضيق</td><td>بيان طرف (CNBC)</td></tr>
+<tr><td>إيران / أمريكا</td><td>دبلوماسي</td><td>جديد</td><td>وزير الخارجية الإيراني عراقجي: طهران مستعدة لإعادة فتح المضيق خلال يومين إذا نفّذت واشنطن سبعة مطالب، وإن مقترحها بانتظار الرد</td><td>موقف طرف</td></tr>
+<tr><td>قطر / الخليج / إيران</td><td>دبلوماسي</td><td>جديد</td><td>رئيس وزراء قطر يصف الهجمات اليومية على السفن في المضيق بأنها «الوضع الطبيعي الجديد» ويدعو إلى الدبلوماسية</td><td>تصريح مسؤول (الجزيرة)</td></tr>
+<tr><td>روسيا / أوكرانيا</td><td>عسكري</td><td>جديد</td><td>ضربات روسية على كريفي ريه، مسقط رأس زيلينسكي، تقتل شخصاً وتصيب أكثر من 12</td><td>وكالة (رويترز)</td></tr>
+<tr><td>أوكرانيا / روسيا</td><td>عسكري</td><td>جديد</td><td>قيادة الجيش الأوكراني تقول إن الجبهة «مستقرة» وإن الحصيلة اليومية لخسائر روسيا 2,667 جندياً، ونحو 114 مسيّرة أُطلقت ليلاً حسب مصادر أوكرانية</td><td>ادعاء طرف (أوكراني)</td></tr>
+<tr><td>أوروبا / روسيا / أمريكا</td><td>تقدير</td><td>جديد</td><td>مدير وكالة الاستخبارات المركزية (CIA) يرى أن بوتين غير مرجّح أن ينظر في إنهاء دبلوماسي للحرب قبل الربيع المقبل</td><td>تقدير استخباراتي معلن (الغارديان)</td></tr>
+<tr><td>أوروبا / أوكرانيا / روسيا</td><td>دبلوماسي</td><td><strong>مستمر</strong></td><td>بيان الاتحاد الأوروبي والناتو وأوكرانيا ومجموعة E5 الذي يطالب موسكو بموعد لمفاوضات السلام (من إحاطة 5 كانون الأول، لم أجد ما يلغيه)</td><td>بيان مشترك</td></tr>
+<tr><td>السعودية / الرياض</td><td>عسكري</td><td>جديد</td><td>الحوثيون يعلنون استهداف برج الفيصلية في الرياض بمسيّرة ويدّعون «أضراراً كبيرة»، والدفاع المدني السعودي يقول إن الضرر محدود دون إصابات، مع تقليص رحلات مطار الرياض حسب فرانس برس</td><td>ادعاء طرف + رسمي سعودي</td></tr>
+<tr><td>السعودية / فرسان</td><td>عسكري</td><td>جديد</td><td>التحالف يعلن استهداف محطة كهرباء في جزيرة فرسان دون إصابات</td><td>بيان التحالف</td></tr>
+<tr><td>السعودية / اليمن</td><td>عسكري</td><td>جديد</td><td>التحالف يعلن اعتراض مسيّرات باتجاه الرياض: 4 حسب شينخوا، و7 خلال الساعات الأخيرة حسب الأناضول. الحصيلة متضاربة بين المصدرين</td><td>بيانات متضاربة</td></tr>
+<tr><td>السعودية / العراق</td><td>دبلوماسي</td><td>جديد</td><td>وزيرا الدفاع السعودي والعراقي يبحثان تعزيز التعاون العسكري</td><td>مهني (Saudi Gazette)</td></tr>
+<tr><td>السعودية / تاسي</td><td>اقتصادي</td><td><strong>مستمر</strong></td><td>ساما يصدر ورقة 300 ريال من البوليمر وجنيهين تذكاريين من الذهب (إعلان 5 كانون الأول، لم أعد التحقق منه اليوم)</td><td>رسمي</td></tr>
+<tr><td>مصر / الأردن</td><td>سياسي</td><td>جديد</td><td>رئيس الوزراء مصطفى مدبولي يشارك في مؤتمر «صون الإنسانية في الحرب» بعمّان نيابة عن الرئيس السيسي، بمشاركة أكثر من 100 دولة ومنظمة</td><td>رسمي مصري (مصراوي، الجزيرة)</td></tr>
+<tr><td>مصر</td><td>كوارث</td><td>جديد</td><td>الأرصاد المصرية تحذر من أمطار متفاوتة الشدة في الشمال حتى الجمعة، ويبدأ تراجع الموجة السيئة الاثنين</td><td>رسمي (هيئة الأرصاد عبر المصري اليوم)</td></tr>
+<tr><td>العالم / الفاتيكان</td><td>إنساني</td><td>جديد</td><td>البابا لاوون الرابع عشر يجدد دعوته لإنهاء الحرب في أوكرانيا واستجابة إنسانية عاجلة في غزة</td><td>تصريح (الأناضول)</td></tr>
+</tbody></table>
+<hr>
+<h2>أسواق</h2>
+<table><thead><tr><th>البند</th><th>القيمة</th><th>وقت اللقطة</th><th>المصدر</th></tr></thead><tbody>
+<tr><td>خام برنت</td><td><strong>93.05</strong> دولار للبرميل (+1.55%)</td><td>05:13 UTC</td><td>رويترز عبر Euronext</td></tr>
+<tr><td>غرب تكساس WTI</td><td><strong>84.3</strong> دولار (غير مؤكد من وكالة، رقم من موقع مالي)</td><td>04:09 UTC</td><td>HDFC Sky</td></tr>
+<tr><td>الذهب الفوري</td><td><strong>3,771.37</strong> دولار للأوقية (−0.5%)</td><td>03:31 UTC</td><td>CNBC (رويترز)</td></tr>
+<tr><td>تاسي</td><td>الأحد 6 كانون الأول: <strong>10,190</strong> نقطة (−0.3%، −34 نقطة)، تداولات 1.8 مليار ريال وهي الأدنى منذ يناير</td><td>إغلاق الأحد</td><td>أرقام</td></tr>
+<tr><td>تاسي الجلسة الحية</td><td>تراجع 0.10% عند الافتتاح. المستوى الحالي لم يتأكد</td><td>~10:39 توقيت الرياض</td><td>تريدرز يونيون</td></tr>
+<tr><td>أفضل 10 مرتفعة / هابطة</td><td><strong>لم تُعرض</strong> — لم أجد قائمة مؤكدة بالأسماء والأرقام في المصادر المفتوحة</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<hr>
+<h2>خمس نوافذ (ما غيّر المشهد منذ القطع السابق)</h2>
+<ol>
+<li><strong>هرمز:</strong> الحرس الثوري يعلن انفجارات وحرائق في خمس ناقلات، والجيش الأمريكي يقول إنه عطّل ناقلة حاولت كسر الحصار، وعراقجي يعرض فتح المضيق خلال يومين مشروطاً بسبعة مطالب (الشرق الأوسط، CNBC، الجزيرة).</li>
+<li><strong>F-16:</strong> القيادة المركزية الأمريكية تقرّ بأن الإسقاط كان «استهدافاً خاطئاً» من طائرة أمريكية، بعد أن كان السبب غير محسوم (الجزيرة).</li>
+<li><strong>الرياض:</strong> مسيّرة حوثية تصيب برج الفيصلية، ومحطة كهرباء في فرسان تُستهدف دون إصابات (BBC عربي، الغارديان).</li>
+<li><strong>أوكرانيا:</strong> ضربة روسية على كريفي ريه تقتل شخصاً، وتقدير CIA بأن الحل التفاوضي بعيد حتى الربيع (رويترز، الغارديان).</li>
+<li><strong>مصر:</strong> مدبولي في عمّان نيابة عن السيسي، والأرصاد تحذر من الأمطار حتى الجمعة (مصراوي، المصري اليوم).</li>
+</ol>
+<hr>
+<h2>الشرق الأوسط والمملكة العربية السعودية</h2>
+<table><thead><tr><th>الواقعة</th><th>النوع</th><th>المصدر</th><th>الثقة</th></tr></thead><tbody>
+<tr><td>ناقلات هرمز: حرائق وتعطيل ناقلة واحدة، والمسار التفاوضي متعثر</td><td>عسكري</td><td>الشرق الأوسط، CNBC، الجزيرة</td><td>ادعاء طرف + بيان أمريكي</td></tr>
+<tr><td>عرض إيراني بفتح المضيق خلال يومين بشروط</td><td>دبلوماسي</td><td>وسائل دولية نقلت بيان الخارجية الإيرانية</td><td>موقف طرف</td></tr>
+<tr><td>استهداف الرياض وفرسان بالمسيّرات والحصيلة المعلنة للاعتراض</td><td>عسكري</td><td>BBC عربي، شينخوا، الأناضول، الغارديان</td><td>متضاربة</td></tr>
+</tbody></table>
+<hr>
+<h2>نبض المنصات (ليس خبراً)</h2>
+<table><thead><tr><th>المنصة</th><th>الترتيب</th><th>الموضوع</th><th>سبب قصير</th></tr></thead><tbody>
+<tr><td>إكس السعودية (GetDayTrends، غير رسمي)</td><td>مرتفع</td><td>#SXBThone (نحو 13 ألف تغريدة)</td><td>وقت اللقطة غير موثق في الصفحة</td></tr>
+<tr><td>إكس مصر (GetDayTrends، غير رسمي)</td><td>مرتفع</td><td>«اليوم الاثنين»</td><td>وسم عام لا يحدد موضوعاً</td></tr>
+<tr><td>جوجل ترند السعودية (رسمي)</td><td>أعلى</td><td>«تأشيرة» (أكثر من 2 ألف بحث) و«chelsea vs liverpool» (أكثر من 20 ألف بحث)</td><td>قبل نحو 12 ساعة حسب الصفحة</td></tr>
+<tr><td>ريديت r/worldnews (من نتائج البحث، لا من JSON)</td><td>أعلى</td><td>«زيلينسكي: بوتين يكره بريطانيا» (تلغراف، 6 كانون الأول) و«طائرة حكومية أمريكية تغادر موسكو»</td><td>لم أتمكن من الترتيب الحي</td></tr>
+<tr><td>ريديت r/popular</td><td>غير مُفحص</td><td>—</td><td>لم يُفحص في هذا التشغيل</td></tr>
+<tr><td>تيك توك، يوتيوب، جوجل ترند أمريكا ومصر</td><td>غير مُفحص</td><td>—</td><td>لم تُفحص في هذا التشغيل</td></tr>
+<tr><td>فيسبوك، إنستغرام، واتساب، سناب، ثريدز، تلغرام، لينكدإن</td><td>لا ترتيب عام</td><td>—</td><td>لا قائمة عامة معلنة، ولم أخترع ترتيباً</td></tr>
+</tbody></table>
+<p>الترند ليس خبراً. لم يُضف أي بند من هذا القسم إلى ملفات الأخبار.</p>
+<hr>
+<h2>التقدير (ليس خبراً)</h2>
+<p>تعطّل المسار التفاوضي حول هرمز يتزامن مع تصعيد بحري متكرر، وفي الوقت نفسه تضغط الهجمات الحوثية على الرياض. قراءتنا: عرض عراقجي بفتح المضيق موقف تفاوضي يتطلب رداً أمريكياً، لا تنازلاً معلناً. وإسقاط F-16 بنيران أمريكية يقلّل احتمال تصعيد أمريكي مباشر مبني على هذه الحادثة وحدها.</p>
+<table><thead><tr><th>السيناريو</th><th>المؤشر الذي يكشفه</th><th>القراءة</th></tr></thead><tbody>
+<tr><td>تهدئة بحرية مشروطة</td><td>رد أمريكي على المقترح الإيراني وعبور ناقلات دون إصابات</td><td>ممكن إن تقدّمت قنوات الوساطة (قطر، باكستان، عُمان)، ولا دليل حتى الآن</td></tr>
+<tr><td>استمرار الحصار والاحتكاك البحري</td><td>حوادث ناقلات متكررة وبيانات متبادلة</td><td>الأرجح بحسب حوادث الأيام الأخيرة</td></tr>
+<tr><td>تصعيد على الجبهة السعودية</td><td>ضربات على منشآت طاقة أو مطارات أو أبراج</td><td>يرتفع إن تكررت الضربات على الرياض</td></tr>
+</tbody></table>
+<hr>
+<h2>لم يُتحقق</h2>
+<ul>
+<li>قناة العربية ومواقعها: لم أجد نتيجة ليوم 7 كانون الأول في البحث، فلم أعتمدها.</li>
+<li>سبق: لم يظهر خبر يوم 7 كانون الأول في البحث، فلم أعتمدها.</li>
+<li>رصد (شبكة حرة): الصفحة المفحوصة لا تعرض تغطية مؤكدة لـ6–7 كانون الأول.</li>
+<li>سكاي نيوز عربية: اعتمدت على الصفحة الرئيسية ونتائج البحث فقط.</li>
+<li>عنوان سكاي الرئيسي «حكومة طوارئ في إسرائيل»: لم يُتحقق من تفاصيله.</li>
+<li>ترند تيك توك ويوتيوب وقائمة جوجل ترند لأمريكا ومصر: لم تُفحص.</li>
+<li>أفضل 10 مرتفعة وهابطة في تاسي: لم تُعرض.</li>
+<li>مراجعة السعودية لتوقعات نمو 2026 إلى −2.1% (من موقع archyde، غير معتمد): لم أعتمدها.</li>
+<li>حدثان من إحاطة 5 كانون الأول أُسقطا لعدم التحقق اليوم: منتدى الدوحة ودعوة باكستان لمحادثات إسلام آباد.</li>
+</ul>
+<hr>
+<h2>المصادر</h2>
+<ol>
+<li>الجزيرة الإنجليزية، بث مباشر 7 كانون الأول: <a href="https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft">https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft</a></li>
+<li>الجزيرة نت، إقرار الجيش الأمريكي بالاستهداف الخاطئ: <a href="https://www.aljazeera.net/">https://www.aljazeera.net/</a></li>
+<li>CNBC، تعطيل ناقلة وتعثر محادثات هرمز: <a href="https://cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html">https://cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html</a></li>
+<li>رويترز، ضربات كريفي ريه: <a href="https://www.reuters.com/world/russian-strikes-kill-one-injure-over-dozen-ukraine-2026-12-07/">https://www.reuters.com/world/russian-strikes-kill-one-injure-over-dozen-ukraine-2026-12-07/</a></li>
+<li>رويترز عبر Euronext، برنت: <a href="https://live.euronext.com/en/financial-news/oil-rises-over-1-barrel-supply-concerns-tanker-attacks">https://live.euronext.com/en/financial-news/oil-rises-over-1-barrel-supply-concerns-tanker-attacks</a></li>
+<li>الشرق الأوسط، بيان الحرس الثوري: <a href="https://aawsat.com/">https://aawsat.com/</a></li>
+<li>Republic World، بيان عراقجي (وسيلة دولية غير مدرجة): <a href="https://republicworld.com/world-news/tehran-ready-to-reopen-strait-of-hormuz-if-us-implements-demands-iran-fm-araghchi-2026-12-07-142707">https://republicworld.com/world-news/tehran-ready-to-reopen-strait-of-hormuz-if-us-implements-demands-iran-fm-araghchi-2026-12-07-142707</a></li>
+<li>BBC عربي، برج الفيصلية ومحطة الكهرباء: <a href="https://bbc.com/arabic/articles/c6rmg148pdr7o">https://bbc.com/arabic/articles/c6rmg148pdr7o</a></li>
+<li>الغارديان، هجوم الفيصلية وفرسان: <a href="https://theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia">https://theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia</a></li>
+<li>الغارديان، تقدير CIA عن أوكرانيا: <a href="https://theguardian.com/world/2026/dec/07/ukraine-war-briefing-kyiv-and-moscow-in-strategic-stalemate-but-putin-poised-to-fight-through-winter-says-cia-chief">https://theguardian.com/world/2026/dec/07/ukraine-war-briefing-kyiv-and-moscow-in-strategic-stalemate-but-putin-poised-to-fight-through-winter-says-cia-chief</a></li>
+<li>شينخوا عربي (رسمي صيني): <a href="http://arabic.news.cn/20261207/28265c8ccfda4630b47e94a1b67983bf/c.html">http://arabic.news.cn/20261207/28265c8ccfda4630b47e94a1b67983bf/c.html</a></li>
+<li>الأناضول، اعتراض المسيّرات والبابا: <a href="https://www.aa.com.tr/en/world/morning-briefing-dec-7-2026/4150020">https://www.aa.com.tr/en/world/morning-briefing-dec-7-2026/4150020</a></li>
+<li>سكاي نيوز عربية، الصفحة الرئيسية: <a href="https://www.skynewsarabia.com/">https://www.skynewsarabia.com/</a></li>
+<li>فرانس 24 عربي، الفيصلية وF-16: <a href="https://france24.com/ar/">https://france24.com/ar/</a></li>
+<li>شبكة رصد (فُحصت الصفحة، لا تغطية جديدة مؤكدة): <a href="https://rassd.com/">https://rassd.com/</a></li>
+<li>مصراوي، مؤتمر عمّان ومدبولي: <a href="https://www.masrawy.com/">https://www.masrawy.com/</a></li>
+<li>المصري اليوم، تحذير الأرصاد: <a href="https://almasryalyoum.com/news/details/4430673">https://almasryalyoum.com/news/details/4430673</a></li>
+<li>الوطن، مؤتمر عمّان: <a href="https://elwatannews.com/news/details/8411367">https://elwatannews.com/news/details/8411367</a></li>
+<li>أرقام، إغلاق تاسي الأحد: <a href="https://argaam.com/ar/article/articledetail/id/1959099">https://argaam.com/ar/article/articledetail/id/1959099</a></li>
+<li>تريدرز يونيون، افتتاح تاسي: <a href="https://tradersunion.com/ar/news/stocks/show/4587258-saudi-market-decline-tadawul-media-entertainment">https://tradersunion.com/ar/news/stocks/show/4587258-saudi-market-decline-tadawul-media-entertainment</a></li>
+<li>Saudi Gazette، وزيرا الدفاع: <a href="https://saudigazette.com.sa/">https://saudigazette.com.sa/</a></li>
+<li>GetDayTrends، السعودية ومصر: <a href="https://getdaytrends.com/saudi-arabia/trend">https://getdaytrends.com/saudi-arabia/trend</a> و <a href="https://getdaytrends.com/egypt">https://getdaytrends.com/egypt</a></li>
+<li>جوجل ترند السعودية: <a href="https://trends.google.com/trending?geo=SA">https://trends.google.com/trending?geo=SA</a></li>
+</ol>
+<p>مرجع الزيارات المعتمد في القائمة الثابتة (Press Gazette/Similarweb، أيار 2026): بي بي سي 894.7 مليون، نيويورك تايمز 592.6 مليون، الجزيرة 86.7 مليون. لم يُضف رقم جديد.</p>
+<hr>
+<p><em>إحاطة OSINT تُنشر على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></em></p>
+<footer>منشور على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></footer>
+</div>
 </body>
 </html>
