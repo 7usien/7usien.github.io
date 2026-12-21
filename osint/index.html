@@ -7,83 +7,78 @@
   <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* ===== Tokens (see DESIGN-SPEC.md) ===== */
+/* shadcn/ui token set (Zinc), static CSS: no React, no build step, no runtime CDN */
 :root {
   --fs: 18px;
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --panel-soft: #f1f4f8;
-  --line: #d9e0ea;
-  --ink: #0f172a;
-  --mute: #475569;
-  --accent: #0b4f8a;
-  --accent-bg: #e8f1fa;
-  --on-accent: #ffffff;
-  --gold: #7a4e00;
-  --gold-bg: #fdf5e4;
-  --green: #15632f;
-  --green-bg: #dcf5e4;
-  --red: #9b1c1c;
-  --red-bg: #fde8e8;
-  --amber: #9a3412;
-  --amber-bg: #ffedd5;
-  --blue: #1e40af;
-  --blue-bg: #dbeafe;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-fg: #63636e;
+  --border: #e4e4e7;
+  --primary: #18181b;
+  --primary-fg: #fafafa;
+  --ring: #18181b;
+  --link: #1d4ed8;
+  --success: #15803d;  --success-bg: #dcfce7;
+  --danger: #b91c1c;   --danger-bg: #fee2e2;
+  --warning: #92400e;  --warning-bg: #fef3c7;
+  --info: #1d4ed8;     --info-bg: #dbeafe;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
 }
 
 [data-theme="dark"] {
-  --bg: #0b1220;
-  --panel: #111a2e;
-  --panel-soft: #18233b;
-  --line: #2a3858;
-  --ink: #eef3fb;
-  --mute: #a9b8d0;
-  --accent: #8dbdff;
-  --accent-bg: #16284a;
-  --on-accent: #0b1220;
-  --gold: #f0c873;
-  --gold-bg: #2a2110;
-  --green: #86efac;
-  --green-bg: #12301f;
-  --red: #fca5a5;
-  --red-bg: #3a1717;
-  --amber: #fdba74;
-  --amber-bg: #3a2010;
-  --blue: #93c5fd;
-  --blue-bg: #172a4d;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #09090b;
+  --muted: #27272a;
+  --muted-fg: #a1a1aa;
+  --border: #27272a;
+  --primary: #fafafa;
+  --primary-fg: #18181b;
+  --ring: #d4d4d8;
+  --link: #93c5fd;
+  --success: #4ade80;  --success-bg: #052e16;
+  --danger: #f87171;   --danger-bg: #450a0a;
+  --warning: #fcd34d;  --warning-bg: #422006;
+  --info: #93c5fd;     --info-bg: #172554;
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--background);
+  color: var(--foreground);
   font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   font-size: var(--fs);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm); }
 
-/* ===== Sticky top bar ===== */
+/* Icons: Lucide geometry, inline SVG, stroke follows text colour */
+.ic { width: 1.1em; height: 1.1em; flex: none; vertical-align: -0.2em; display: inline-block; }
+.badge .ic { width: 0.95em; height: 0.95em; vertical-align: -0.15em; margin-inline-end: 4px; }
+
+/* Sticky top bar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 .topbar-inner {
-  width: min(1040px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
   padding: var(--s3) 0;
   display: flex;
@@ -95,24 +90,26 @@ body {
 .nav-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .nav-links a {
   text-decoration: none;
-  color: var(--mute);
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 4px 14px;
+  padding: 4px 12px;
   font-size: 0.8em;
   font-weight: 500;
   min-height: 32px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
 }
-.nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+.nav-links a:hover { border-color: var(--foreground); }
 .controls { display: flex; align-items: center; gap: var(--s2); }
 .ctrl-btn {
-  background: var(--panel-soft);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   min-width: 40px;
   min-height: 36px;
   padding: 4px 12px;
@@ -120,23 +117,22 @@ body {
   font-size: 0.82em;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
-.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ctrl-btn:hover { background: var(--muted); }
 
-/* ===== Layout ===== */
 .wrap {
-  width: min(1040px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
   padding: var(--s5) 0 var(--s7);
 }
 
-/* ===== Masthead ===== */
+/* Masthead */
 .hero {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--r-lg);
-  padding: var(--s5) var(--s5);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--s5);
   box-shadow: var(--shadow);
   margin-bottom: var(--s5);
 }
@@ -144,37 +140,42 @@ body {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   line-height: 1.35;
   font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0 0 var(--s3);
-  color: var(--ink);
 }
-.hero p { margin: var(--s1) 0; color: var(--mute); font-size: 0.9em; }
+.hero p { margin: var(--s1) 0; color: var(--muted-fg); font-size: 0.9em; }
+.hero p strong { color: var(--foreground); }
 
-/* ===== Headings ===== */
+/* Headings */
 h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
   font-size: 1.3em;
   font-weight: 700;
   margin: var(--s7) 0 var(--s4);
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: var(--s2);
-  scroll-margin-top: 72px;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 80px;
 }
+h2 .ic { color: var(--muted-fg); width: 1.15em; height: 1.15em; }
 h3 {
-  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 1.08em;
   font-weight: 600;
   margin: var(--s6) 0 var(--s3);
-  color: var(--ink);
-  border-right: 3px solid var(--accent);
-  padding: var(--s1) var(--s3);
-  scroll-margin-top: 72px;
+  scroll-margin-top: 80px;
 }
+h3 .ic { color: var(--muted-fg); }
 
 p, li { font-size: 1em; margin: var(--s2) 0; }
-ul, ol { padding-right: var(--s5); margin: var(--s2) 0 var(--s4); }
+ul, ol { padding-inline-start: var(--s5); margin: var(--s2) 0 var(--s4); }
 li { margin-bottom: var(--s2); }
-hr { border: none; border-top: 1px solid var(--line); margin: var(--s6) 0; }
+hr { border: none; border-top: 1px solid var(--border); margin: var(--s6) 0; }
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
   word-break: break-word;
@@ -182,39 +183,42 @@ a {
 code {
   font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.84em;
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 1px 6px;
   direction: ltr;
   unicode-bidi: embed;
   word-break: break-word;
 }
 
-/* ===== Insight KPI cards ===== */
+/* KPI cards */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--s3);
   margin: var(--s4) 0 var(--s5);
 }
 .kpi-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s4);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .kpi-label {
-  font-size: 0.8em;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 0.82em;
   font-weight: 600;
-  color: var(--mute);
+  color: var(--muted-fg);
   margin-bottom: var(--s2);
 }
-.kpi-value { font-size: 0.95em; line-height: 1.7; color: var(--ink); }
+.kpi-value { font-size: 0.95em; line-height: 1.7; }
 .kpi-card.kpi-wide { grid-column: 1 / -1; }
 
-/* ===== Five windows ===== */
+/* Five windows: numbered with absolute badge, no float */
 .windows-list {
   list-style: none;
   padding: 0;
@@ -225,59 +229,60 @@ code {
 }
 .windows-list li {
   position: relative;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-right: 4px solid var(--accent);
-  border-radius: var(--r-md);
-  padding: var(--s3) var(--s4);
-  padding-inline-start: 56px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--s3) var(--s4) var(--s3) 56px;
   margin: 0;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .windows-list li::before {
-  content: counter(win);
   counter-increment: win;
+  content: counter(win);
   position: absolute;
+  top: var(--s3);
   inset-inline-start: var(--s4);
-  top: 15px;
+  width: 26px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
   border-radius: 999px;
-  background: var(--accent-bg);
-  color: var(--accent);
-  font-size: 0.8em;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.78em;
   font-weight: 700;
 }
 
-/* ===== Generic tables ===== */
+/* Generic tables */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
   margin: var(--s3) 0 var(--s5);
-  border-radius: var(--r-md);
-  border: 1px solid var(--line);
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
-table { width: 100%; border-collapse: collapse; font-size: 0.92em; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
 th, td {
   padding: var(--s3) var(--s4);
-  text-align: right;
-  border-bottom: 1px solid var(--line);
+  text-align: start;
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 th {
-  background: var(--panel-soft);
-  color: var(--ink);
-  font-weight: 700;
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
   white-space: nowrap;
 }
+td .ic { color: var(--muted-fg); margin-inline-end: 6px; }
 tr:last-child td { border-bottom: none; }
+td .trend-up { color: var(--success); }
+td .trend-down { color: var(--danger); }
 
-/* ===== Market: TASI gainers / losers ===== */
+/* TASI gainers / losers */
 .tasi-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -285,39 +290,43 @@ tr:last-child td { border-bottom: none; }
   margin: var(--s3) 0 var(--s5);
 }
 .tasi-col {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s4);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .tasi-col h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
   margin: 0 0 var(--s3);
   font-size: 0.95em;
   font-weight: 700;
   padding-bottom: var(--s2);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
-.tasi-col.gainers h4 { color: var(--green); }
-.tasi-col.losers h4 { color: var(--red); }
+.tasi-col.gainers h4 { color: var(--success); }
+.tasi-col.losers h4 { color: var(--danger); }
 .tasi-items { list-style: none; padding: 0; margin: 0; }
 .tasi-items li {
   font-size: 0.9em;
   padding: var(--s2) 0;
   margin: 0;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--border);
   line-height: 1.6;
 }
 .tasi-items li:last-child { border-bottom: none; }
 
-/* ===== Filters ===== */
+/* Filters: sticky only on wide screens, static on mobile so it never covers content */
 .filter-panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s3) var(--s4);
   margin: var(--s3) 0 var(--s5);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
+  position: static;
 }
 .filter-row {
   display: flex;
@@ -326,11 +335,19 @@ tr:last-child td { border-bottom: none; }
   gap: var(--s2);
   margin: var(--s2) 0;
 }
-.filter-label { color: var(--mute); font-size: 0.82em; font-weight: 700; min-width: 64px; }
+.filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-fg);
+  font-size: 0.82em;
+  font-weight: 600;
+  min-width: 72px;
+}
 .filter-row button {
-  background: var(--panel-soft);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   border-radius: 999px;
   min-height: 36px;
   padding: 4px 14px;
@@ -339,11 +356,11 @@ tr:last-child td { border-bottom: none; }
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease;
 }
-.filter-row button:hover { border-color: var(--accent); }
+.filter-row button:hover { background: var(--muted); }
 .filter-row button.on {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
   font-weight: 600;
 }
 .filter-meta {
@@ -353,121 +370,129 @@ tr:last-child td { border-bottom: none; }
   gap: var(--s3);
   margin-top: var(--s2);
   padding-top: var(--s2);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-size: 0.84em;
-  color: var(--mute);
+  color: var(--muted-fg);
 }
 .reset-btn {
   background: transparent;
-  border: 1px solid var(--line);
-  color: var(--accent);
-  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-radius: var(--radius);
   min-height: 36px;
   padding: 4px 12px;
   font: inherit;
   cursor: pointer;
 }
 
-/* ===== News cards ===== */
+/* News cards: one column on mobile, two on wide screens */
 .news-grid { display: grid; gap: var(--s3); margin: var(--s3) 0 var(--s5); }
 .news-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s4) var(--s5);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
-.news-card.is-claim { border-right: 4px solid var(--amber); }
+.news-card.is-claim { border-inline-start: 3px solid var(--warning); }
 .card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-size: 0.78em;
   font-weight: 600;
   line-height: 1.5;
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--panel-soft);
-  color: var(--mute);
-  border: 1px solid var(--line);
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
 }
-.badge-country { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
-.badge-type { background: var(--panel-soft); color: var(--ink); }
-.badge-status.st-new { background: var(--green-bg); color: var(--green); border-color: transparent; }
-.badge-status.st-upd { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
-.badge-status.st-cont { background: var(--panel-soft); color: var(--mute); }
+.badge-country { background: var(--foreground); color: var(--background); border-color: transparent; }
+.badge-type { background: var(--card); }
+.badge-status.st-new { background: var(--success-bg); color: var(--success); border-color: transparent; }
+.badge-status.st-upd { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.badge-status.st-cont { background: var(--muted); color: var(--muted-fg); }
 .badge-trust { margin-inline-start: auto; font-size: 0.74em; }
-.badge-trust.claim { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
-.card-body { font-size: 0.97em; line-height: 1.85; color: var(--ink); }
+.badge-trust.claim { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
+.card-body { font-size: 0.97em; line-height: 1.85; }
 .empty-filter {
   display: none;
-  background: var(--panel);
-  border: 1px dashed var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s5);
   text-align: center;
-  color: var(--mute);
+  color: var(--muted-fg);
   margin: var(--s3) 0;
 }
 
-/* ===== Analysis (not news) ===== */
+/* Analysis: explicitly not news */
 .analysis-note {
-  background: var(--gold-bg);
-  border: 1px solid var(--line);
-  border-right: 4px solid var(--gold);
-  border-radius: var(--r-md);
+  display: flex;
+  gap: var(--s3);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s4) var(--s5);
   margin: var(--s3) 0 var(--s4);
 }
+.analysis-note p { margin: 0; }
+.analysis-note p::before { content: none; }
 
-/* ===== Collapsible sources ===== */
+/* Collapsible sources */
 details.collapse-box {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--s3) var(--s4);
   margin: var(--s3) 0 var(--s5);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 details.collapse-box summary {
   cursor: pointer;
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 600;
   font-size: 0.95em;
   list-style: none;
   min-height: 36px;
   display: flex;
   align-items: center;
+  gap: var(--s2);
 }
 details.collapse-box summary::-webkit-details-marker { display: none; }
-details.collapse-box summary::before { content: "◀ "; font-size: 0.8em; }
-details.collapse-box[open] summary::before { content: "▼ "; }
+details.collapse-box summary::before { content: "◀"; font-size: 0.7em; color: var(--muted-fg); }
+details.collapse-box[open] summary::before { content: "▼"; }
 details.collapse-box[open] summary {
   margin-bottom: var(--s3);
   padding-bottom: var(--s2);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 details.collapse-box ol { font-size: 0.9em; }
 
 footer {
-  color: var(--mute);
+  color: var(--muted-fg);
   font-size: 0.85em;
   margin-top: var(--s7);
   padding-top: var(--s4);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   text-align: center;
 }
 
-/* ===== Mobile ===== */
+/* Wide screens: two-column news */
+@media (min-width: 900px) {
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* Mobile */
 @media (max-width: 720px) {
   :root { --fs: 17px; }
   .wrap { width: calc(100% - 24px); padding-top: var(--s4); }
   .topbar-inner { width: calc(100% - 24px); }
-  .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
   .nav-links a { flex: 0 0 auto; }
   .hero { padding: var(--s4); }
   .tasi-split { grid-template-columns: 1fr; }
   .news-card { padding: var(--s4); }
-  .filter-panel { padding: var(--s3); }
   .filter-label { width: 100%; min-width: 0; }
   .badge-trust { margin-inline-start: 0; }
   th, td { padding: var(--s2) var(--s3); font-size: 0.88em; }
@@ -505,21 +530,21 @@ footer {
 <p><strong>المنهج:</strong> وكالات ثم عالمية وعربية مهنية ثم شبكات حرة. كل خبر يظهر مرة واحدة. مقارنة مع إحاطة 19 كانون الأول 2026.</p>
 </div>
 <hr>
-<h2 id="sec-insights">رؤى القطع</h2>
+<h2 id="sec-insights"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg>رؤى القطع</h2>
 <div class="kpi-grid">
-<div class="kpi-card"><div class="kpi-label">عدد الأخبار</div><div class="kpi-value"><strong>18</strong> صفاً فريداً في الجداول ب–هـ: جديد <strong>8</strong> · محدَّث <strong>10</strong> · مستمر <strong>0</strong></div></div>
-<div class="kpi-card"><div class="kpi-label">عدد المصادر</div><div class="kpi-value"><strong>21</strong> مدخلاً مصدرياً فُحص أو اُستشهد به (الفهرس في ح)</div></div>
-<div class="kpi-card kpi-wide"><div class="kpi-label">الدول المغطاة</div><div class="kpi-value"><strong>15 دولة (+ أوروبا والأمم المتحدة):</strong> إيران، أمريكا، روسيا، أوكرانيا، رومانيا، السعودية، اليمن، الإمارات، مصر، سوريا، لبنان، إسرائيل، فلسطين، الصين</div></div>
-<div class="kpi-card kpi-wide"><div class="kpi-label">الخبر المهيمن عالمياً</div><div class="kpi-value"><strong>استهداف سفينتين بمضيق هرمز واعتداء حوثي على شركة غاز بجدة وميناء جازان يوازي قصفاً أوكرانياً لجسر القرم واتهام رومانيا لموسكو بضرب 3 سفن</strong></div></div>
+<div class="kpi-card"><div class="kpi-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></svg>عدد الأخبار</div><div class="kpi-value"><strong>18</strong> صفاً فريداً في الجداول ب–هـ: جديد <strong>8</strong> · محدَّث <strong>10</strong> · مستمر <strong>0</strong></div></div>
+<div class="kpi-card"><div class="kpi-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg>عدد المصادر</div><div class="kpi-value"><strong>21</strong> مدخلاً مصدرياً فُحص أو اُستشهد به (الفهرس في ح)</div></div>
+<div class="kpi-card kpi-wide"><div class="kpi-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>الدول المغطاة</div><div class="kpi-value"><strong>15 دولة (+ أوروبا والأمم المتحدة):</strong> إيران، أمريكا، روسيا، أوكرانيا، رومانيا، السعودية، اليمن، الإمارات، مصر، سوريا، لبنان، إسرائيل، فلسطين، الصين</div></div>
+<div class="kpi-card kpi-wide"><div class="kpi-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>الخبر المهيمن عالمياً</div><div class="kpi-value"><strong>استهداف سفينتين بمضيق هرمز واعتداء حوثي على شركة غاز بجدة وميناء جازان يوازي قصفاً أوكرانياً لجسر القرم واتهام رومانيا لموسكو بضرب 3 سفن</strong></div></div>
 </div>
 <p>التصنيف داخل القطع (مجموع الصفوف 18): عسكري 7 · اقتصادي 5 · دبلوماسي 3 · سياسي 3.</p>
 <hr>
-<h2 id="sec-filters">فلتر بلد / نوع</h2>
+<h2 id="sec-filters"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></svg>فلتر بلد / نوع</h2>
 <div id="unified-filters"></div>
 <p>اختر البلد أو التصنيف أو الحالة لتصفية البطاقات أدناه مباشرة. <strong>مصر:</strong> حاضرة بصفّين مستقلّين في الجدول د، وتظهر بشارة «مصر» دائماً دون اشتقاق من الترند.</p>
 <hr>
-<h2 id="sec-markets">أسواق</h2>
-<div class="table-wrap"><table><thead><tr><th>البند</th><th>القيمة</th><th>وقت اللقطة</th><th>المصدر</th></tr></thead><tbody><tr><td>خام برنت (<code>@LCO.1</code>)</td><td>الحي المتأخر: <strong>89.82</strong> دولار (−0.22% / −0.20؛ تسوية الجمعة الرسمية 90.01)</td><td><code>9:01 AM BST</code> الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز؛ Euronext أعادت 404)</td></tr><tr><td>غرب تكساس (<code>@CL.1</code>)</td><td>الحي المتأخر: <strong>81.01</strong> دولار (−0.30% / −0.24؛ السابق 81.25)</td><td><code>10:52 الرياض</code> (<code>07:52 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td>الذهب الفوري (<code>XAU=</code>)</td><td><strong>3,646.19</strong> دولار للأوقية (−0.29% / −10.70؛ السابق 3,656.89)</td><td><code>11:11 الرياض</code> (<code>08:11 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td>تاسي (الحي + آخر إغلاق رسمي)</td><td><strong>الحي (الإثنين):</strong> <strong>9,965.36</strong> (+0.08%، جلسة مفتوحة) · <strong>إغلاق الأحد 20 كانون الأول:</strong> <strong>9,957.83</strong> (+1.29%، تداولات 2.29 مليار ريال)</td><td>الحي: ~11:04 الرياض · الرسمي: إغلاق 20 كانون الأول</td><td>أرقام (الحي) + تداول السعودية (التقرير الرسمي)</td></tr></tbody></table></div>
+<h2 id="sec-markets"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></svg>أسواق</h2>
+<div class="table-wrap"><table><thead><tr><th>البند</th><th>القيمة</th><th>وقت اللقطة</th><th>المصدر</th></tr></thead><tbody><tr><td><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></svg>خام برنت (<code>@LCO.1</code>)</td><td><span class="trend-down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></svg></span>الحي المتأخر: <strong>89.82</strong> دولار (−0.22% / −0.20؛ تسوية الجمعة الرسمية 90.01)</td><td><code>9:01 AM BST</code> الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز؛ Euronext أعادت 404)</td></tr><tr><td><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></svg>غرب تكساس (<code>@CL.1</code>)</td><td><span class="trend-down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></svg></span>الحي المتأخر: <strong>81.01</strong> دولار (−0.30% / −0.24؛ السابق 81.25)</td><td><code>10:52 الرياض</code> (<code>07:52 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></svg>الذهب الفوري (<code>XAU=</code>)</td><td><span class="trend-down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></svg></span><strong>3,646.19</strong> دولار للأوقية (−0.29% / −10.70؛ السابق 3,656.89)</td><td><code>11:11 الرياض</code> (<code>08:11 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></svg>تاسي (الحي + آخر إغلاق رسمي)</td><td><span class="trend-up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span><strong>الحي (الإثنين):</strong> <strong>9,965.36</strong> (+0.08%، جلسة مفتوحة) · <strong>إغلاق الأحد 20 كانون الأول:</strong> <strong>9,957.83</strong> (+1.29%، تداولات 2.29 مليار ريال)</td><td>الحي: ~11:04 الرياض · الرسمي: إغلاق 20 كانون الأول</td><td>أرقام (الحي) + تداول السعودية (التقرير الرسمي)</td></tr></tbody></table></div>
 <ul>
 <li><strong>مقارنة وسياق (أرقام):</strong> تذبذب برنت قرب 90 دولاراً مع تقييم ضربات هرمز وجازان وجدة مقابل تعافي التدفقات. في تاسي، صعد المؤشر الأحد بدعم الراجحي (<code>59.75</code>، +1.53%) والأهلي (<code>36.18</code>، +1.23%) وأرامكو (<code>26.14</code>، +0.38%)؛ وبافتتاح الإثنين برزت صفقة خاصة على «مسار» بـ304.4 مليون ريال وإعلان «نماء للكيماويات» خسائر 170.17 مليون ريال وتوصية زيادة رأس المال 470.4 مليوناً.</li>
 </ul>
@@ -529,7 +554,7 @@ footer {
 </div>
 <p><em>(التحقق: القائمتان مستخرجتان برمجياً من جدول الشركات الكامل لتداول يوم 20 كانون الأول، 273 سطراً، شركتان دون تداول: نماء 18.74 والمتحدة 3.38).</em></p>
 <hr>
-<h2 id="sec-windows">أ) خمس نوافذ فقط (ما غيّر المشهد منذ القطع)</h2>
+<h2 id="sec-windows"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>أ) خمس نوافذ فقط (ما غيّر المشهد منذ القطع)</h2>
 <ol class="windows-list">
 <li><strong>السعودية وهرمز:</strong> التحالف يعلن اعتداءً حوثياً على ميناء جازان وشركة غاز بجدة، وUKMTO تؤكد إصابة سفينتين بهرمز وإيران تغلق دوائرها الثلاثاء (واس، سبق، UKMTO).</li>
 <li><strong>أوكرانيا والبحر الأسود:</strong> قصف أوكراني يشوّه سكة جسر القرم، ورومانيا تتهم موسكو بضرب 3 سفن وسط حجب استخبارات أوروبية معلومات عن واشنطن (أ ب، رويترز، وول ستريت جورنال).</li>
@@ -538,111 +563,111 @@ footer {
 <li><strong>الأمم المتحدة:</strong> مجلس الأمن ينعقد الإثنين لإقرار الغيانية كاثرين بولارد أميناً عاماً مؤقتاً لمدة شهرين بعد تعثر اختيار خليفة غوتيريش (رويترز، أ ب).</li>
 </ol>
 <hr>
-<div class="news-group"><h3 id="sec-news">ب) أمريكا / إيران / هرمز</h3>
+<div class="news-group"><h3 id="sec-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>ب) أمريكا / إيران / هرمز</h3>
 <div class="news-grid">
 <article class="news-card" data-country="إيران / أمريكا" data-type="عسكري" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">إيران / أمريكا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وهيئة ملاحية</span></div>
+  <div class="card-badges"><span class="badge badge-country">إيران / أمريكا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وهيئة ملاحية</span></div>
   <div class="card-body"><strong>إصابة سفينتين بهرمز وإجراءات ملاحية مضادة:</strong> <code>UKMTO</code> تؤكد إصابة ناقلة وسفينة بضائع (<code>256-26</code>، <code>21:45 UTC</code>) دون إصابات، وإيران تعلن اشتعال 4 ناقلات بينما أعادت <code>CENTCOM</code> توجيه 174 سفينة (UKMTO، الجزيرة، فرانس 24 عربي).</div>
 </article>
 <article class="news-card" data-country="إيران" data-type="عسكري" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">إيران</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعربية مهنية</span></div>
+  <div class="card-badges"><span class="badge badge-country">إيران</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعربية مهنية</span></div>
   <div class="card-body"><strong>انفجار غرب طهران وإغلاق حكومي لتوفير الطاقة:</strong> مقتل شخصين (أحدهما مختص تقني) بانفجار سيارة بصفادشت وسط شبهة أمنية، وإغلاق كافة الدوائر الحكومية الثلاثاء وتحويل الدراسة عن بُعد (رويترز، سكاي نيوز عربية، الشرق الأوسط).</div>
 </article>
 <article class="news-card" data-country="أمريكا / إيران" data-type="دبلوماسي" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">أمريكا / إيران</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">أمريكا / إيران</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg>دبلوماسي</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>تعثر الحل الدبلوماسي وترقب لقاء فلوريدا:</strong> روبيو يؤكد بُعد الحل رغم عودة 80% من تدفقات الطاقة، وسط هتافات رافضة للحرب بأمريكا وقلق إسرائيلي من اليورانيوم المخصب قبل لقاء ترامب وآيزنكوت (CNBC، أ ب، العربية).</div>
 </article>
 <article class="news-card" data-country="أمريكا" data-type="سياسي" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">أمريكا</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">عالمية وعربية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">أمريكا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /> <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z" /> <path d="M22 19H2" /></svg>سياسي</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust">عالمية وعربية واسعة</span></div>
   <div class="card-body"><strong>تمديد مراقبة <code>FISA</code> واكتمال تقرير انتخابي سري:</strong> الشيوخ يقر بأغلبية <strong>73–25</strong> تمديد المادة <code>702</code> لستة أشهر حتى يونيو 2027، وترامب يعلن اكتمال تقرير سري حول تزوير الانتخابات (واشنطن بوست، سكاي نيوز عربية، الجزيرة).</div>
 </article>
 </div>
 </div>
-<div class="news-group"><h3>ج) روسيا / أوكرانيا / أوروبا</h3>
+<div class="news-group"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>ج) روسيا / أوكرانيا / أوروبا</h3>
 <div class="news-grid">
 <article class="news-card" data-country="روسيا / أوكرانيا" data-type="عسكري" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">روسيا / أوكرانيا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">روسيا / أوكرانيا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>قصف جسر القرم وهجمات متبادلة على الطاقة:</strong> أوكرانيا تقصف الجسر بنحو 200 مسيّرة وصاروخ مشوّهةً سكة الحديد، وروسيا تطلق 126 مسيّرة أُسقطت 101 منها مع انقطاع الكهرباء عن 40 ألف أسرة بأوديسا وزابوروجيا (أ ب، بي بي سي، فرانس 24 عربي).</div>
 </article>
 <article class="news-card" data-country="رومانيا / روسيا" data-type="عسكري" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">رومانيا / روسيا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">رومانيا / روسيا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>استهداف 3 سفن قرب سولينا وإسقاط مسيّرة:</strong> الرئيس الروماني يتهم موسكو بضرب 3 سفن تجارية وفقدان قبطان <code>Oris Sofi</code>، ومقاتلات <code>F-16</code> تسقط مسيّرة اخترقت المجال الجوي فوق البحر الأسود (رويترز، غارديان، بوابة الأهرام).</div>
 </article>
 <article class="news-card" data-country="أوروبا / أمريكا" data-type="دبلوماسي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">أوروبا / أمريكا</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">أوروبا / أمريكا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg>دبلوماسي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust">عالمية واسعة</span></div>
   <div class="card-body"><strong>حجب استخبارات أوروبية ودعم كندي لكييف:</strong> «وول ستريت جورنال» تكشف حجب أوروبا تفاصيل الضربات الأوكرانية عن واشنطن خشية الاعتراض عليها، فيما خصصت كندا <strong>3.15 مليارات دولار</strong> لموازنة أوكرانيا 2027 (وول ستريت جورنال، كييف إندبندنت).</div>
 </article>
 <article class="news-card" data-country="أوروبا" data-type="اقتصادي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">أوروبا</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">أوروبا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg>اقتصادي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>تأمين تنفيذيي الدفاع الأوروبي وتحقيق صربيا:</strong> «رويترز» تكشف تعزيز حراسات وهواتف مؤقتة لتنفيذيي شركات دفاع منها راينميتال، وإرسال «يوروجست» فريقاً لصربيا بالتحقيق في انفجار مصنع متفجرات (رويترز، بي بي سي، يورونيوز عربي).</div>
 </article>
 </div>
 </div>
-<div class="news-group"><h3>د) الخليج والسعودية ومصر</h3>
+<div class="news-group"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>د) الخليج والسعودية ومصر</h3>
 <div class="news-grid">
 <article class="news-card" data-country="السعودية / اليمن" data-type="عسكري" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">السعودية / اليمن</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">بيان رسمي ووكالة</span></div>
+  <div class="card-badges"><span class="badge badge-country">السعودية / اليمن</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>بيان رسمي ووكالة</span></div>
   <div class="card-body"><strong>اعتداء حوثي على ميناء جازان وشركة غاز بجدة:</strong> التحالف يعلن تعرض الرصيف البحري بميناء جازان لاعتداء حوثي الإثنين غداة ضرب شركة «خزين للغاز» بجدة بمسيّرة، مؤكداً الرد الحاسم لحماية البنية التحتية (واس، سبق، الشرق الأوسط).</div>
 </article>
 <article class="news-card is-claim" data-country="اليمن / السعودية" data-type="عسكري" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">اليمن / السعودية</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust claim">ادعاء طرف غير مؤكد</span></div>
+  <div class="card-badges"><span class="badge badge-country">اليمن / السعودية</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust claim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg>ادعاء طرف غير مؤكد</span></div>
   <div class="card-body"><strong>تبنٍ حوثي لضرب أنابيب ومنشآت دون تأكيد مستقل:</strong> المتحدث الحوثي يزعم استهداف جدة وجازان ومحطة ضخ على خط «شرق–غرب» رداً على غارات رأس عيسى دون أي تأكيد من التحالف أو جهات مستقلة (شينخوا، تقارير إقليمية).</div>
 </article>
 <article class="news-card" data-country="السعودية" data-type="اقتصادي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">السعودية</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية وبيانات رسمية</span></div>
+  <div class="card-badges"><span class="badge badge-country">السعودية</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg>اقتصادي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>عربية مهنية وبيانات رسمية</span></div>
   <div class="card-body"><strong>استدعاء BMW وإنفاق 13.92 مليار ريال:</strong> التجارة تستدعي 2,286 مركبة BMW (2011–2018)، ومؤشر المركزي يرصد إنفاق 13.92 ملياراً خلال أسبوع، وملعب أرامكو ينال شهادة <code>LEED Platinum</code> الأولى شرق أوسطياً (سبق، العربية، أرقام).</div>
 </article>
 <article class="news-card" data-country="الإمارات" data-type="اقتصادي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">الإمارات</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
+  <div class="card-badges"><span class="badge badge-country">الإمارات</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg>اقتصادي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
   <div class="card-body"><strong>توقعات فيتش بنمو اقتصاد الإمارات 10.1% في 2027:</strong> الوكالة ترجّح قفزة الناتج الحقيقي مدفوعةً بتعافي إنتاج النفط والقطاعات غير النفطية مع افتراض عودة استقرار الملاحة عبر مضيق هرمز (سكاي نيوز عربية، فوربس الشرق الأوسط).</div>
 </article>
 <article class="news-card" data-country="مصر" data-type="اقتصادي" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">مصر</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">عربية مهنية وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">مصر</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg>اقتصادي</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust">عربية مهنية وعالمية واسعة</span></div>
   <div class="card-body"><strong>جولة مدبولي الصناعية وسندات SAIB والحالة الصحية لمنير:</strong> مدبولي يتفقد مصنع «العربي» بالمنوفية داعياً لرفع المكون المحلي، وبنك <code>SAIB</code> يطلق سندات بـ5 مليارات جنيه، ونفي رسمي لشائعة وفاة محمد منير (بوابة الأهرام، المصري اليوم، بي بي سي عربي).</div>
 </article>
 <article class="news-card" data-country="مصر / سوريا" data-type="سياسي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">مصر / سوريا</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
+  <div class="card-badges"><span class="badge badge-country">مصر / سوريا</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /> <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z" /> <path d="M22 19H2" /></svg>سياسي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
   <div class="card-body"><strong>أول رحلة سورية للقاهرة وإخلاء سبيل معلمة القليوبية:</strong> هبوط أول رحلة طيران سورية بمطار القاهرة منذ 15 عاماً، وإخلاء سبيل المعلمة مروة الدسوقي بضمان إقامتها وسط تحذير الأرصاد من شبورة كثيفة (العربية، الجزيرة، بوابة الأهرام، المصري اليوم).</div>
 </article>
 </div>
 </div>
-<div class="news-group"><h3>هـ) العالم</h3>
+<div class="news-group"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>هـ) العالم</h3>
 <div class="news-grid">
 <article class="news-card" data-country="الأمم المتحدة" data-type="دبلوماسي" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">الأمم المتحدة</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">الأمم المتحدة</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg>دبلوماسي</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>جلسة لإقرار كاثرين بولارد أميناً عاماً مؤقتاً:</strong> مجلس الأمن يجتمع الإثنين لاعتماد الغيانية بولارد لمدة شهرين بدءاً من يناير 2027 بعد تعثر 11 جولة اقتراع لاختيار خليفة غوتيريش (رويترز، العربية، أ ب).</div>
 </article>
 <article class="news-card" data-country="لبنان" data-type="عسكري" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">لبنان</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">لبنان</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>عسكري</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>قتيل بالكولا ببيروت وجلسات بيطار بملف المرفأ:</strong> قتيل وجرحى بإطلاق نار عقب تظاهرة حاشدة لحزب الله وتوقيف مطلق النار، بالتوازي مع جلسات حاسمة للمحقق طارق بيطار مع 27 مسؤولاً سابقاً (فرانس 24 عربي، الجزيرة، بي بي سي).</div>
 </article>
 <article class="news-card" data-country="إسرائيل / فلسطين" data-type="سياسي" data-status="محدَّث">
-  <div class="card-badges"><span class="badge badge-country">إسرائيل / فلسطين</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-badges"><span class="badge badge-country">إسرائيل / فلسطين</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /> <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z" /> <path d="M22 19H2" /></svg>سياسي</span><span class="badge badge-status st-upd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>محدَّث</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة وعالمية واسعة</span></div>
   <div class="card-body"><strong>صدامات اليمين بتل أبيب وغرق خيام في غزة:</strong> إصابة 43 شرطياً واعتقال 45 باحتجاجات ضد حكومة آيزنكوت وسط أزمة تجنيد الحريديم، فيما أغرق منخفض جوي خيام النازحين في غزة (أ ب، غارديان، سكاي نيوز عربية).</div>
 </article>
 <article class="news-card" data-country="الصين" data-type="اقتصادي" data-status="جديد">
-  <div class="card-badges"><span class="badge badge-country">الصين</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة ومنظمة دولية</span></div>
+  <div class="card-badges"><span class="badge badge-country">الصين</span><span class="badge badge-type"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg>اقتصادي</span><span class="badge badge-status st-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>جديد</span><span class="badge badge-trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>وكالة ومنظمة دولية</span></div>
   <div class="card-body"><strong>تثبيت الفائدة وإبلاغ عن 3 إصابات MERS:</strong> البنك المركزي يثبت الفائدة للشهر الـ19 (3.00% و3.50%)، والصين تبلغ الصحة العالمية بأول 3 إصابات <code>MERS</code> منذ 2015 بينها وفاة بشينجيانغ (رويترز، غارديان، WHO).</div>
 </article>
 </div>
 </div>
 <hr>
-<h2 id="sec-pulse">و) نبض المنصات (ليس خبراً)</h2>
-<h3>إكس (<code>anyapi /twitter.trends</code> لقطة <code>11:01 الرياض</code> + سياق <code>sft /free/x/search</code>)</h3>
+<h2 id="sec-pulse"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>و) نبض المنصات (ليس خبراً)</h2>
+<h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg>إكس (<code>anyapi /twitter.trends</code> لقطة <code>11:01 الرياض</code> + سياق <code>sft /free/x/search</code>)</h3>
 <div class="table-wrap"><table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th></tr></thead><tbody><tr><td>1</td><td><code>#النصر_الخلود</code> / <code>فيصل البلوي</code> — فوز النصر 2–0 بالكويت وجدل تحكيمي</td><td><code>محمد منير</code> — قلق ودعوات بعد تقارير طبية ونفي الوفاة</td></tr><tr><td>2</td><td><code>#الايام_البيض</code> / <code>١٢ رجب</code> — تفاعلات صباح الإثنين وبداية الأيام البيض</td><td><code>#نماء_للكيماويات</code> / <code>#اسلاك</code> — متابعة خسائر نماء وتعديل صفقة أسلاك</td></tr><tr><td>3</td><td><code>راشفورد</code> / <code>اليونايتد</code> — عودته للتشكيل وصناعته هدفاً أمام أرسنال</td><td><code>#الاهلي_الرجاء</code> / <code>بن شرقي</code> — فوز الأهلي بالكونفيدرالية وتألق بن شرقي</td></tr></tbody></table></div>
-<h3>جوجل ترند الرسمي (RSS بتوقيت الرياض)</h3>
+<h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>جوجل ترند الرسمي (RSS بتوقيت الرياض)</h3>
 <div class="table-wrap"><table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th><th>أمريكا</th></tr></thead><tbody><tr><td>1</td><td><strong>پاکستان</strong> (<code>09:50</code>، 200+) — تقارير الروبية والتجارة</td><td><strong>سعر الذهب عيار 21</strong> (<code>10:40</code>، 200+) — متابعة الصاغة</td><td><strong>nvidia stock</strong> (<code>10:40</code>، 200+) — ترقب تقييمات إنفيديا</td></tr><tr><td>2</td><td><strong>ميناء جازان</strong> (<code>08:40</code>، 1000+) — بيان التحالف حول الاعتداء</td><td><strong>قليوب</strong> (<code>10:10</code>، 500+) — إخلاء سبيل المعلمة مروة الدسوقي</td><td><strong>Avengers: Doomsday</strong> (<code>10:30</code>، 1000+) — شباك التذاكر</td></tr><tr><td>3</td><td><strong>حافز / يسرائيل كاتس</strong> (<code>09:30</code>، 200+) — المخصصات وتصريحاته</td><td><strong>عبد الله السعيد</strong> (<code>10:00</code>، 200+) — كواليس مباراة الزمالك</td><td><strong>openai agents</strong> (<code>09:20</code>، 2000+) — إيقاف نموذج تجريبي</td></tr></tbody></table></div>
-<h3>ريديت (<code>r/worldnews</code> عبر <code>sft</code>، و<code>r/popular</code> عبر متصفح الأداة)</h3>
+<h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>ريديت (<code>r/worldnews</code> عبر <code>sft</code>، و<code>r/popular</code> عبر متصفح الأداة)</h3>
 <div class="table-wrap"><table><thead><tr><th>القائمة</th><th>أبرز 3 منشورات متصدرة</th><th>الملاحظة</th></tr></thead><tbody><tr><td><strong>r/worldnews (Hot)</strong></td><td>1. حجب الاستخبارات الأوروبية معلومات عن واشنطن (<code>21,168</code>) · 2. اتهام رومانيا لموسكو بضرب 3 سفن (<code>11,686</code>) · 3. تحذير CIA من اختبار روسي للناتو (<code>10,006</code>)</td><td>20–21 ديسمبر</td></tr><tr><td><strong>r/popular (Hot)</strong></td><td>منشورات في <code>r/france</code> (عنف الشرطة)، <code>r/cats</code>، وتفاعل <code>r/SaudiBizHub</code> و<code>r/Egypt</code></td><td>متصفح الأداة (لا ترتيب نشاط رسمي)</td></tr><tr><td><strong>أرشيف Top (30 يوماً)</strong></td><td><code>r/worldnews</code>: بولندا والبلطيق (<code>34,241</code>)، تولي آيزنكوت (<code>31,532</code>)، جسر القرم (<code>29,041</code>)</td><td>أرشيف رفعات لا ترتيب لحظي</td></tr></tbody></table></div>
 <ul>
 <li><strong>منصات أخرى (GWI Q2 2026 / DataReportal):</strong> يوتيوب وتيك توك مستبعدان بطلب المستخدم. فيسبوك (58.1%)، إنستغرام (56.6%)، واتساب (54.9%)، سناب، ثريدز، تلغرام، ولينكدإن لا توجد لها قوائم ترتيب عام معلن.</li>
 </ul>
 <hr>
-<h2 id="sec-analysis">ز) التقدير (ليس خبراً)</h2>
+<h2 id="sec-analysis"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg>ز) التقدير (ليس خبراً)</h2>
 <div class="analysis-note"><p>يتحرك المشهد نحو «اختبار الخطوط الحمراء» في جبهتين: بحرياً ومنشآتياً بالخليج والبحر الأحمر عبر ضرب مرافق جدة وجازان وسفن هرمز رغم تذبذب برنت قرب 90 دولاراً، ومؤسسياً داخل المعسكر الغربي مع حجب أوروبا تفاصيل استخباراتية عن واشنطن واتساع الخرق الروسي قرب المياه الرومانية. <em>(تقدير تحليلي يستند لقراءات CSIS وChatham House وIISS وISW وليس خبراً).</em></p></div>
 <div class="table-wrap"><table><thead><tr><th>السيناريو</th><th>المؤشر الكاشف</th><th>القراءة</th></tr></thead><tbody><tr><td>عودة برنت فوق 93 دولاراً مع رد التحالف</td><td>ضربات نوعية للتحالف بالساحل الغربي أو تعطل صادرات بحرية</td><td>مرجّح مع حساسية الطاقة شتاءً وإغلاق الدوائر بإيران</td></tr><tr><td>تصعيد بحري روسي–أوروبي بالبحر الأسود</td><td>حوادث شحن قرب رومانيا وبلغاريا أو توسيع دوريات الناتو</td><td>قائم بعد اعتراض <code>F-16</code> لمسيّرة روسية</td></tr><tr><td>توتر أمني–قضائي في لبنان</td><td>صدور مذكرات توقيف وجاهية بملف المرفأ أو تجدد احتجاجات الكولا</td><td>مرجّح وسط ضغط ملف نزع السلاح واليونيفيل</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-sources">ح) المصادر</h2>
+<h2 id="sec-sources"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg>ح) المصادر</h2>
 <details class="collapse-box"><summary>عرض فهرس المصادر الكامل</summary>
 <p><em>(أرقام الزيارات الثابتة من Press Gazette/Similarweb أيار 2026: BBC 894.7M، NYT 592.6M، الجزيرة 86.7M؛ الشعبية لا تعني الثقة).</em></p>
 <ol>
@@ -665,7 +690,7 @@ footer {
 </ol>
 </details>
 <hr>
-<h2 id="sec-unverified">ط) لم يُتحقق</h2>
+<h2 id="sec-unverified"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>ط) لم يُتحقق</h2>
 <ul>
 <li><strong>Euronext (برنت/WTI):</strong> صفحة السلع أعادت 404، فاعتُمدت تغذية رويترز الحية عبر CNBC وتسوية الجمعة الرسمية.</li>
 <li><strong>تاسي 21 كانون الأول:</strong> الجلسة مفتوحة عند القطع، فاعتُمد مؤشر «أرقام» الحي المتأخر وقائمتا التقرير الرسمي ليوم الأحد (<code>2026-12-20</code>) عبر <code>mrscraper</code>.</li>
