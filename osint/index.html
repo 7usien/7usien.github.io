@@ -5,232 +5,873 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>إحاطة الإثنين 21 كانون الأول/ديسمبر 2026</title>
   <style>
-:root { --bg:#0b1220; --panel:#121a2b; --line:#243049; --ink:#e8eef8; --mute:#93a0b8; --gold:#d4b36a; }
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --fs: 18px;
+  --bg: #f5f7fa;
+  --panel: #ffffff;
+  --panel-soft: #f0f4f8;
+  --line: #dde4ee;
+  --ink: #0f172a;
+  --mute: #475569;
+  --accent: #0b4f8a;
+  --accent-bg: #eaf2fb;
+  --gold: #8a5a00;
+  --gold-bg: #fef7e6;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --blue: #1d4ed8;
+  --blue-bg: #dbeafe;
+  --amber: #9a3412;
+  --amber-bg: #ffedd5;
+  --red: #991b1b;
+  --red-bg: #fee2e2;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: #131c31;
+  --panel-soft: #19243d;
+  --line: #273554;
+  --ink: #edf2fb;
+  --mute: #9fb0ca;
+  --accent: #7cb3ff;
+  --accent-bg: rgba(124, 179, 255, 0.14);
+  --gold: #e4bf6f;
+  --gold-bg: rgba(228, 191, 111, 0.12);
+  --green: #86efac;
+  --green-bg: rgba(34, 197, 94, 0.16);
+  --blue: #93c5fd;
+  --blue-bg: rgba(59, 130, 246, 0.18);
+  --amber: #fdba74;
+  --amber-bg: rgba(249, 115, 22, 0.18);
+  --red: #fca5a5;
+  --red-bg: rgba(239, 68, 68, 0.18);
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
 * { box-sizing: border-box; }
-html, body { margin:0; background:var(--bg); color:var(--ink);
-  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif; line-height:1.7; }
-.wrap { width:min(1080px, calc(100% - 32px)); margin:0 auto; padding:28px 0 56px; }
-h1 { font-size:28px; margin:6px 0 10px; }
-h2 { font-size:18px; margin:28px 0 12px; color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:6px; }
-p, li { font-size:15px; }
-hr { border:none; border-top:1px solid var(--line); margin:22px 0; }
-table { width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border-radius:12px;
-  overflow:hidden; margin:10px 0 16px; }
-th, td { padding:8px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top; }
-th { background:#162238; color:var(--gold); font-weight:600; }
-tr:last-child td { border-bottom:none; }
-a { color:#8fb8ff; word-break:break-all; }
-footer { color:var(--mute); font-size:13px; margin-top:28px; }
-.filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 4px; }
-.filters .flabel { color:var(--mute); font-size:13px; margin-left:4px; }
-.filters button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px;
-  padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }
-.filters button.on { border-color:var(--gold); color:var(--gold); }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: var(--fs);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  width: min(1040px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--mute);
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.78em;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.nav-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ctrl-btn {
+  background: var(--panel-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.78em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctrl-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 24px 0 60px;
+}
+
+.hero {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  line-height: 1.35;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.hero p {
+  margin: 4px 0;
+  color: var(--mute);
+  font-size: 0.88em;
+}
+
+h2 {
+  font-size: 1.2em;
+  margin: 34px 0 14px;
+  color: var(--accent);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3 {
+  font-size: 1.05em;
+  margin: 24px 0 12px;
+  color: var(--gold);
+  background: var(--gold-bg);
+  border-right: 4px solid var(--gold);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+p, li {
+  font-size: 1em;
+  margin: 8px 0;
+}
+ul, ol {
+  padding-right: 22px;
+  margin: 10px 0 16px;
+}
+li {
+  margin-bottom: 8px;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 26px 0;
+}
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* KPI Grid for Insights */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.kpi-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font-size: 0.94em;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.kpi-card.kpi-wide {
+  grid-column: 1 / -1;
+}
+
+/* Windows (5 highlights) */
+.windows-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 20px;
+  display: grid;
+  gap: 10px;
+}
+.windows-list li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-right: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 0;
+  box-shadow: var(--shadow);
+  counter-increment: win;
+}
+.windows-list {
+  counter-reset: win;
+}
+.windows-list li::before {
+  content: counter(win);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.78em;
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+/* Standard tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  background: var(--panel);
+}
+th, td {
+  padding: 12px 15px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  background: var(--panel-soft);
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.04); }
+
+/* TASI Gainers/Losers side-by-side cards */
+.tasi-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 20px;
+}
+.tasi-col {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.tasi-col h4 {
+  margin: 0 0 10px;
+  font-size: 0.92em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tasi-col.gainers h4 { color: var(--green); }
+.tasi-col.losers h4 { color: var(--red); }
+.tasi-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tasi-items li {
+  font-size: 0.86em;
+  padding: 6px 8px;
+  margin: 0;
+  border-bottom: 1px dashed var(--line);
+  line-height: 1.55;
+}
+.tasi-items li:last-child { border-bottom: none; }
+
+/* Unified Filters */
+.filter-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 14px 0 20px;
+  box-shadow: var(--shadow);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0;
+}
+.filter-label {
+  color: var(--mute);
+  font-size: 0.8em;
+  font-weight: 700;
+  min-width: 62px;
+}
+.filter-row button {
+  background: var(--panel-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.filter-row button:hover {
+  border-color: var(--accent);
+}
+.filter-row button.on {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+[data-theme="dark"] .filter-row button.on {
+  color: #0b1220;
+}
+.filter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8em;
+  color: var(--mute);
+}
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* News Cards */
+.news-grid {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+.news-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+}
+.news-card.is-claim {
+  border-right: 4px solid var(--amber);
+}
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.74em;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+.badge-country {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: transparent;
+}
+.badge-type {
+  background: var(--panel-soft);
+  color: var(--ink);
+}
+.badge-status.st-new {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: transparent;
+}
+.badge-status.st-upd {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-color: transparent;
+}
+.badge-status.st-cont {
+  background: var(--panel-soft);
+  color: var(--mute);
+}
+.badge-trust {
+  margin-right: auto;
+  font-size: 0.72em;
+}
+.badge-trust.claim {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: transparent;
+}
+.card-body {
+  font-size: 0.96em;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.empty-filter {
+  display: none;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  color: var(--mute);
+  margin: 14px 0;
+}
+
+/* Analysis callout & Collapsible Sources */
+.analysis-note {
+  background: var(--gold-bg);
+  border: 1px solid var(--line);
+  border-right: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 10px 0 16px;
+}
+details.collapse-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 12px 0 20px;
+  box-shadow: var(--shadow);
+}
+details.collapse-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95em;
+  list-style: none;
+}
+details.collapse-box summary::-webkit-details-marker { display: none; }
+details.collapse-box summary::before {
+  content: "◀ ";
+  font-size: 0.8em;
+}
+details.collapse-box[open] summary::before {
+  content: "▼ ";
+}
+details.collapse-box[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+details.collapse-box ol {
+  font-size: 0.86em;
+}
+
+footer {
+  color: var(--mute);
+  font-size: 0.82em;
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .tasi-split { grid-template-columns: 1fr; }
+  .hero { padding: 16px; }
+  .news-card { padding: 13px 14px; }
+  .badge-trust { margin-right: 0; }
+  th, td { padding: 9px 10px; font-size: 0.88em; }
+}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav-links" aria-label="أقسام الإحاطة">
+      <a href="#sec-insights">رؤى</a>
+      <a href="#sec-windows">5 نوافذ</a>
+      <a href="#sec-markets">الأسواق</a>
+      <a href="#sec-filters">الأخبار</a>
+      <a href="#sec-pulse">الترند</a>
+      <a href="#sec-analysis">التقدير</a>
+      <a href="#sec-sources">المصادر</a>
+    </nav>
+    <div class="controls">
+      <button type="button" class="ctrl-btn" id="btn-fs-dn" title="تصغير الخط">A-</button>
+      <button type="button" class="ctrl-btn" id="btn-fs-up" title="تكبير الخط">A+</button>
+      <button type="button" class="ctrl-btn" id="btn-theme" title="تبديل المظهر">🌙 ليلي</button>
+    </div>
+  </div>
+</header>
 <div class="wrap">
-<h1>إحاطة الإثنين 21 كانون الأول/ديسمبر 2026</h1>
+<div class="hero"><h1>إحاطة الإثنين 21 كانون الأول/ديسمبر 2026</h1>
 <p><strong>القطع:</strong> 11:00 بتوقيت الرياض (08:00 UTC) · <strong>التشغيل الفعلي:</strong> 11:12 الرياض (08:12 UTC)</p>
-<p><strong>المنهج:</strong> وكالات ثم عالمية/عربية مهنية ثم شبكات حرة. كل خبر يظهر مرة واحدة في الجداول ب–هـ. مقارنة مع إحاطة 19 كانون الأول 2026.</p>
+<p><strong>المنهج:</strong> وكالات ثم عالمية وعربية مهنية ثم شبكات حرة. كل خبر يظهر مرة واحدة. مقارنة مع إحاطة 19 كانون الأول 2026.</p>
+</div>
 <hr>
-<h2>رؤى القطع</h2>
-<table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>
-<tr><td>عدد الأخبار</td><td><strong>28</strong> صفاً فريداً في الجداول ب–هـ: جديد <strong>12</strong> · محدَّث <strong>16</strong> · مستمر <strong>0</strong></td></tr>
-<tr><td>عدد المصادر</td><td><strong>26</strong> مدخلاً مصدرياً فُحص أو اُستشهد به (الفهرس في ح)</td></tr>
-<tr><td>الدول المغطاة</td><td><strong>27 دولة (+ أوروبا والأمم المتحدة وأفريقيا):</strong> إيران، أمريكا، كوريا الجنوبية، تايوان، روسيا، أوكرانيا، رومانيا، فرنسا، بريطانيا، السعودية، اليمن، الإمارات، العراق، مصر، سوريا، السودان، لبنان، إسرائيل، فلسطين، الصين، ماليزيا، الفلبين، بنغلاديش، أستراليا، تايلاند، الهند، ليبيا</td></tr>
-<tr><td>الخبر المهيمن عالمياً</td><td><strong>استهداف سفينتين بمضيق هرمز واعتداء حوثي على شركة غاز بجدة وميناء جازان يوازي قصفاً أوكرانياً لجسر القرم واتهام رومانيا لموسكو بضرب 3 سفن وحجب استخبارات أوروبية معلومات عن واشنطن</strong></td></tr>
-</tbody></table>
-<p>التصنيف داخل القطع (مجموع الصفوف 28): عسكري 7 · دبلوماسي 7 · اقتصادي 6 · سياسي 5 · قانوني 1 · إنساني 1 · كوارث 1. <em>(قضيتا التحقيق بملف مرفأ بيروت وتجمعات الكولا أُدرجتا ضمن ملف لبنان الإجمالي في الجدول هـ دون تكرار).</em></p>
+<h2 id="sec-insights">رؤى القطع</h2>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">عدد الأخبار</div><div class="kpi-value"><strong>18</strong> صفاً فريداً في الجداول ب–هـ: جديد <strong>8</strong> · محدَّث <strong>10</strong> · مستمر <strong>0</strong></div></div>
+<div class="kpi-card"><div class="kpi-label">عدد المصادر</div><div class="kpi-value"><strong>21</strong> مدخلاً مصدرياً فُحص أو اُستشهد به (الفهرس في ح)</div></div>
+<div class="kpi-card kpi-wide"><div class="kpi-label">الدول المغطاة</div><div class="kpi-value"><strong>15 دولة (+ أوروبا والأمم المتحدة):</strong> إيران، أمريكا، روسيا، أوكرانيا، رومانيا، السعودية، اليمن، الإمارات، مصر، سوريا، لبنان، إسرائيل، فلسطين، الصين</div></div>
+<div class="kpi-card kpi-wide"><div class="kpi-label">الخبر المهيمن عالمياً</div><div class="kpi-value"><strong>استهداف سفينتين بمضيق هرمز واعتداء حوثي على شركة غاز بجدة وميناء جازان يوازي قصفاً أوكرانياً لجسر القرم واتهام رومانيا لموسكو بضرب 3 سفن</strong></div></div>
+</div>
+<p>التصنيف داخل القطع (مجموع الصفوف 18): عسكري 7 · اقتصادي 5 · دبلوماسي 3 · سياسي 3.</p>
 <hr>
-<h2>فلتر بلد / نوع</h2>
-<p>الأزرار تظهر تلقائياً فوق كل جدول من الجداول ب–هـ بحسب عمودَي «البلد» و«التصنيف». <strong>مصر:</strong> حاضرة بصفّين مستقلّين في الجدول د (جولة مدبولي الصناعية وإصدار سندات SAIB وبيان الصحة وحالة محمد منير، وأول رحلة سورية للقاهرة بعد 15 عاماً وإخلاء سبيل معلمة القليوبية والطقس)، وتظهر بشارة «مصر» في الفلتر دائماً دون اشتقاق من الترند.</p>
+<h2 id="sec-filters">فلتر بلد / نوع</h2>
+<div id="unified-filters"></div>
+<p>اختر البلد أو التصنيف أو الحالة لتصفية البطاقات أدناه مباشرة. <strong>مصر:</strong> حاضرة بصفّين مستقلّين في الجدول د، وتظهر بشارة «مصر» دائماً دون اشتقاق من الترند.</p>
 <hr>
-<h2>أسواق</h2>
-<table><thead><tr><th>البند</th><th>القيمة</th><th>وقت اللقطة</th><th>المصدر</th></tr></thead><tbody>
-<tr><td>خام برنت (`@LCO.1`)</td><td>السعر الحي المتأخر: <strong>89.82</strong> دولار للبرميل (−0.22% / −0.20 دولار؛ الافتتاح 90.66، الأعلى 90.84، الأدنى 89.53، الإغلاق السابق 90.02؛ تسوية الجمعة الرسمية 90.01)</td><td>`9:01 AM BST` الإثنين 21 كانون الأول (متأخر 15 دقيقة على CNBC)</td><td>CNBC (تغذية رويترز للعقود الآجلة `@LCO.1`؛ صفحة سلع Euronext `/en/markets/commodities` أعادت 404)</td></tr>
-<tr><td>غرب تكساس WTI (`@CL.1`)</td><td>السعر الحي المتأخر: <strong>81.01</strong> دولار للبرميل (−0.30% / −0.24 دولار؛ الافتتاح 81.58، الأعلى 81.98، الأدنى 81.01، الإغلاق السابق 81.25)</td><td>`2:52 AM EST` (`10:52 الرياض` / `07:52 UTC`) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز `@CL.1`)</td></tr>
-<tr><td>الذهب الفوري (`XAU=`)</td><td><strong>3,646.19</strong> دولار للأوقية (−0.29% / −10.70 دولار؛ الافتتاح 3,651.323، الأعلى 3,669.304، الأدنى 3,643.91، الإغلاق السابق 3,656.89)</td><td>`3:11 AM EST` (`11:11 الرياض` / `08:11 UTC`) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز الفورية `XAU=`)</td></tr>
-<tr><td>تاسي (جلسة الإثنين الحية + أحدث إغلاق رسمي: الأحد 20 كانون الأول)</td><td><strong>حي (جلسة الإثنين):</strong> <strong>9,965.36</strong> نقطة (+7.53 / <strong>+0.08%</strong>؛ متأخر 5 دقائق) · <strong>الإغلاق الرسمي (الأحد 20 كانون الأول):</strong> <strong>9,957.83</strong> نقطة (+126.80 / <strong>+1.29%</strong>؛ الافتتاح 9,855.05، الأعلى 9,973.30، الأدنى 9,851.17)</td><td>الحي: ~11:04 الرياض الإثنين 21 كانون الأول · الرسمي: إغلاق الأحد 20 كانون الأول (الجلسة الحالية مفتوحة)</td><td>أرقام (الحي) + تداول السعودية (التقرير اليومي الرسمي `date=2026-12-20`)</td></tr>
-</tbody></table>
+<h2 id="sec-markets">أسواق</h2>
+<div class="table-wrap"><table><thead><tr><th>البند</th><th>القيمة</th><th>وقت اللقطة</th><th>المصدر</th></tr></thead><tbody><tr><td>خام برنت (<code>@LCO.1</code>)</td><td>الحي المتأخر: <strong>89.82</strong> دولار (−0.22% / −0.20؛ تسوية الجمعة الرسمية 90.01)</td><td><code>9:01 AM BST</code> الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز؛ Euronext أعادت 404)</td></tr><tr><td>غرب تكساس (<code>@CL.1</code>)</td><td>الحي المتأخر: <strong>81.01</strong> دولار (−0.30% / −0.24؛ السابق 81.25)</td><td><code>10:52 الرياض</code> (<code>07:52 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td>الذهب الفوري (<code>XAU=</code>)</td><td><strong>3,646.19</strong> دولار للأوقية (−0.29% / −10.70؛ السابق 3,656.89)</td><td><code>11:11 الرياض</code> (<code>08:11 UTC</code>) الإثنين 21 كانون الأول</td><td>CNBC (تغذية رويترز)</td></tr><tr><td>تاسي (الحي + آخر إغلاق رسمي)</td><td><strong>الحي (الإثنين):</strong> <strong>9,965.36</strong> (+0.08%، جلسة مفتوحة) · <strong>إغلاق الأحد 20 كانون الأول:</strong> <strong>9,957.83</strong> (+1.29%، تداولات 2.29 مليار ريال)</td><td>الحي: ~11:04 الرياض · الرسمي: إغلاق 20 كانون الأول</td><td>أرقام (الحي) + تداول السعودية (التقرير الرسمي)</td></tr></tbody></table></div>
 <ul>
-<li><strong>حالة تاسي اليوم:</strong> السوق السعودية في منتصف جلسة التداول المفتوحة ليوم الإثنين 21 كانون الأول 2026 عند وقت القطع (11:00 الرياض)، ولذلك يُعرض المؤشر الحي المتأخر من «أرقام» (`9,965.36`) مع التنويه بأنه ليس إغلاقاً، بينما تُؤخذ قائمتا المرتفعة والهابطة من أحدث تقرير يومي رسمي مكتمل لتداول عن جلسة <strong>الأحد 20 كانون الأول 2026</strong> الذي سجل تداول <strong>271</strong> شركة من أصل 273 سطراً بقيمة <strong>2.29 مليار ريال</strong> (`2,287,462,394.34` ريال) وحجم <strong>141,860,801</strong> سهماً و<strong>285,582</strong> صفقة وقيمة سوقية <strong>9.183 تريليون ريال</strong>.</li>
-<li><strong>مقارنة:</strong> تذبذب خام برنت قرب حاجز الـ90 دولاراً متراجعاً بنحو 0.20 دولار عن إغلاق التغذية السابق (`90.02` إلى `89.82`) وسط تقييم الأسواق لضربات هرمز وجازان وجدة مقابل تعافي جزء من تدفقات الطاقة، كما تراجع WTI بمقدار 0.24 دولار (`81.25` إلى `81.01`) وهبط الذهب الفوري بنحو 10.70 دولاراً للأوقية (`3,656.89` إلى `3,646.19`).</li>
+<li><strong>مقارنة وسياق (أرقام):</strong> تذبذب برنت قرب 90 دولاراً مع تقييم ضربات هرمز وجازان وجدة مقابل تعافي التدفقات. في تاسي، صعد المؤشر الأحد بدعم الراجحي (<code>59.75</code>، +1.53%) والأهلي (<code>36.18</code>، +1.23%) وأرامكو (<code>26.14</code>، +0.38%)؛ وبافتتاح الإثنين برزت صفقة خاصة على «مسار» بـ304.4 مليون ريال وإعلان «نماء للكيماويات» خسائر 170.17 مليون ريال وتوصية زيادة رأس المال 470.4 مليوناً.</li>
 </ul>
-<table><thead><tr><th>أفضل 10 مرتفعة (إغلاق الأحد 20 كانون الأول الرسمي)</th><th>أفضل 10 هابطة (إغلاق الأحد 20 كانون الأول الرسمي)</th></tr></thead><tbody>
-<tr><td>تكوين <strong>+10.00%</strong> (3.30) · الأسماك <strong>+9.99%</strong> (58.90) · أنعام القابضة <strong>+9.98%</strong> (11.24) · ملكية ريت <strong>+6.47%</strong> (3.95) · الوطنية للتعليم <strong>+6.03%</strong> (107.20) · بدجت السعودية <strong>+5.87%</strong> (25.62؛ أعلى حجماً من بوبا: 226,391 سهماً) · بوبا العربية <strong>+5.87%</strong> (149.70) · رتال <strong>+5.60%</strong> (6.41؛ أعلى حجماً من صدق: 1,139,873 سهماً) · صدق <strong>+5.60%</strong> (15.45) · شمس <strong>+5.22%</strong> (9.87)</td><td>أسمنت الشرقية <strong>−4.36%</strong> (24.37) · الإستثمار ريت <strong>−2.62%</strong> (6.69) · سدافكو <strong>−1.57%</strong> (194.90) · نقي <strong>−1.55%</strong> (57.30) · طيران ناس <strong>−1.37%</strong> (40.40) · إنتاج <strong>−1.31%</strong> (17.27) · عزم <strong>−1.23%</strong> (30.58) · الرمز <strong>−1.20%</strong> (57.50) · ينساب <strong>−1.13%</strong> (31.44) · زجاج <strong>−0.97%</strong> (36.60)</td></tr>
-</tbody></table>
-<ul>
-<li><strong>التحقق:</strong> القائمتان مستخرجتان ومُرتبتان برمجياً من جدول «قائمة الشركات» الكامل في التقرير الرسمي لتداول يوم 20 كانون الأول (273 سطراً، شركتان دون تداول: نماء للكيماويات `18.74` والمتحدة للتأمين `3.38`).</li>
-<li><strong>سياق حركات السوق بالأرقام (أرقام):</strong> مدّد تاسي ارتفاعه الأحد للجلسة الثانية (+1.29%) مقترباً من <strong>9,960</strong> نقطة بدعم من القياديات: الراجحي (`59.75`، +1.53% بتداولات 138.8 مليون ريال)، الأهلي (`36.18`، +1.23%)، أرامكو (`26.14`، +0.38%)، ومعادن (`56.15`، +0.27%)، وتصدرت «مسار» السيولة (`318.3` مليون ريال، +3.18%)؛ وفي افتتاح الإثنين برزت صفقة خاصة على «مسار» بـ304.4 مليون ريال، وتوقيع «ميدغلف» عقد تأمين صحي لـ«السعودية للطاقة»، وبدء تشغيل توسعة مصنع «الجوف الزراعية»، وتعديل «أسلاك» استحواذ «الرائدة» (30% بـ69.6 مليون ريال)، مقابل إعلان «نماء للكيماويات» خسائر سنوية 170.17 مليون ريال لعام 2025 وتوصيتها بزيادة رأس المال 470.4 مليون ريال بحقوق أولوية.</li>
-</ul>
+<div class="tasi-split">
+  <div class="tasi-col gainers"><h4>أفضل 10 مرتفعة (إغلاق الأحد 20 كانون الأول الرسمي)</h4><ul class="tasi-items"><li>تكوين <strong>+10.00%</strong> (3.30)</li><li>الأسماك <strong>+9.99%</strong> (58.90)</li><li>أنعام القابضة <strong>+9.98%</strong> (11.24)</li><li>ملكية ريت <strong>+6.47%</strong> (3.95)</li><li>الوطنية للتعليم <strong>+6.03%</strong> (107.20)</li><li>بدجت السعودية <strong>+5.87%</strong> (25.62)</li><li>بوبا العربية <strong>+5.87%</strong> (149.70)</li><li>رتال <strong>+5.60%</strong> (6.41)</li><li>صدق <strong>+5.60%</strong> (15.45)</li><li>شمس <strong>+5.22%</strong> (9.87)</li></ul></div>
+  <div class="tasi-col losers"><h4>أفضل 10 هابطة (إغلاق الأحد 20 كانون الأول الرسمي)</h4><ul class="tasi-items"><li>أسمنت الشرقية <strong>−4.36%</strong> (24.37)</li><li>الإستثمار ريت <strong>−2.62%</strong> (6.69)</li><li>سدافكو <strong>−1.57%</strong> (194.90)</li><li>نقي <strong>−1.55%</strong> (57.30)</li><li>طيران ناس <strong>−1.37%</strong> (40.40)</li><li>إنتاج <strong>−1.31%</strong> (17.27)</li><li>عزم <strong>−1.23%</strong> (30.58)</li><li>الرمز <strong>−1.20%</strong> (57.50)</li><li>ينساب <strong>−1.13%</strong> (31.44)</li><li>زجاج <strong>−0.97%</strong> (36.60)</li></ul></div>
+</div>
+<p><em>(التحقق: القائمتان مستخرجتان برمجياً من جدول الشركات الكامل لتداول يوم 20 كانون الأول، 273 سطراً، شركتان دون تداول: نماء 18.74 والمتحدة 3.38).</em></p>
 <hr>
-<h2>أ) خمس نوافذ فقط (ما غيّر المشهد منذ القطع)</h2>
-<ol>
-<li><strong>السعودية وهرمز:</strong> التحالف بقيادة السعودية يعلن تعرض الرصيف البحري بميناء جازان لاعتداء حوثي الإثنين غداة استهداف شركة «خزين للغاز» بجدة بمسيّرة، بالتوازي مع تأكيد UKMTO إصابة سفينتين بمقذوفين بمضيق هرمز وتصريح طهران باشتعال 4 ناقلات خلال 24 ساعة وتقرير إيراني عن انفجار غرب طهران وإغلاق حكومي الثلاثاء لتوفير الطاقة (واس، سبق، UKMTO، الجزيرة، فرانس 24 عربي).</li>
-<li><strong>أوكرانيا ورومانيا واستخبارات أوروبا:</strong> أوكرانيا تقصف جسر القرم بنحو 200 مسيّرة وصاروخ مسببةً تشوهاً بسكة الحديد وتعليق القطارات، بينما اتهمت رومانيا موسكو باستهداف 3 سفن تجارية قرب سولينا مع اعتراض `F-16` مسيّرة روسية، وكشفت «وول ستريت جورنال» حجب استخبارات أوروبية معلومات الضربات الأوكرانية عن واشنطن وسط إقرار كندا 3.15 مليارات دولار لدعم موازنة كييف (أ ب، رويترز، غارديان، وول ستريت جورنال).</li>
-<li><strong>لبنان وإسرائيل وأمريكا:</strong> مقتل شخص وإصابة آخرين بإطلاق نار في الكولا ببيروت عقب تظاهرة حاشدة لحزب الله توعد فيها نعيم قاسم بتحركات «بلا سقوف» عشية جلسات حاسمة للمحقق طارق بيطار بملف المرفأ، فيما أُصيب 43 شرطياً إسرائيلياً بصدامات اليمين ضد حكومة آيزنكوت في تل أبيب، ومدّد الشيوخ الأمريكي قانون المراقبة `FISA 702` بستة أشهر وأكمل ترامب تقريراً سرياً عن الانتخابات (أ ب، فرانس 24 عربي، غارديان، واشنطن بوست).</li>
-<li><strong>الصين ومصر والمنطقة:</strong> الصين تبلغ منظمة الصحة العالمية بأول 3 إصابات بفيروس `MERS` منذ 2015 بينها وفاة في شينجيانغ وتثبّت الفائدة للشهر الـ19، بينما توقعت «فيتش» نمو اقتصاد الإمارات 10.1% في 2027، وشهدت القاهرة هبوط أول رحلة سورية منذ 15 عاماً وتفقد مدبولي مصنع «العربي» وإخلاء سبيل معلمة القليوبية وسط أنباء متضاربة حول صحة محمد منير (رويترز، سكاي نيوز عربية، العربية، بوابة الأهرام، المصري اليوم).</li>
-<li><strong>أزمة ماليزيا والفلبين والعالم:</strong> انسحاب تحالف «باريسان ناسيونال» يجرّد حكومة أنور إبراهيم في ماليزيا من أغلبية الثلثين، فيما رشّح ماركوس فيسنتي سوتو نائباً للرئيس بعد عزل دوتيرتي في الفلبين، وتظاهر 17,500 بأستراليا ضد إلغاء معاهدة السكان الأصليين، وسط تأكيد جلسة مجلس الأمن الإثنين لإقرار كاثرين بولارد أميناً عاماً مؤقتاً للأمم المتحدة (رويترز، أ ب، بي بي سي).</li>
+<h2 id="sec-windows">أ) خمس نوافذ فقط (ما غيّر المشهد منذ القطع)</h2>
+<ol class="windows-list">
+<li><strong>السعودية وهرمز:</strong> التحالف يعلن اعتداءً حوثياً على ميناء جازان وشركة غاز بجدة، وUKMTO تؤكد إصابة سفينتين بهرمز وإيران تغلق دوائرها الثلاثاء (واس، سبق، UKMTO).</li>
+<li><strong>أوكرانيا والبحر الأسود:</strong> قصف أوكراني يشوّه سكة جسر القرم، ورومانيا تتهم موسكو بضرب 3 سفن وسط حجب استخبارات أوروبية معلومات عن واشنطن (أ ب، رويترز، وول ستريت جورنال).</li>
+<li><strong>لبنان وإسرائيل وأمريكا:</strong> قتيل بالكولا ببيروت عشية جلسات بيطار، وإصابة 43 شرطياً بصدامات تل أبيب، والشيوخ الأمريكي يمدد <code>FISA 702</code> ستة أشهر (فرانس 24 عربي، أ ب، واشنطن بوست).</li>
+<li><strong>مصر والصين والإمارات:</strong> أول رحلة سورية تهبط بالقاهرة منذ 15 عاماً، والصين تبلغ عن 3 إصابات <code>MERS</code> بينها وفاة، وفيتش تتوقع نمو الإمارات 10.1% في 2027 (العربية، رويترز، سكاي نيوز عربية).</li>
+<li><strong>الأمم المتحدة:</strong> مجلس الأمن ينعقد الإثنين لإقرار الغيانية كاثرين بولارد أميناً عاماً مؤقتاً لمدة شهرين بعد تعثر اختيار خليفة غوتيريش (رويترز، أ ب).</li>
 </ol>
 <hr>
-<h3>ب) أمريكا / إيران / هرمز</h3>
-<table data-filters="0,1"><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
-<tr><td>إيران / أمريكا</td><td>عسكري</td><td>محدَّث</td><td>هيئة <strong>UKMTO</strong> تسجل إصابة سفينتين بمقذوفين مجهولين في <strong>مضيق هرمز</strong> خلال 24 ساعة (سفينة بضائع سائبة بالتحذير `256-26` في `21:45 UTC` الأحد وناقلة نفط أُخمد حريقها دون إصابات بشرية أو تلوث)، فيما أعلنت إيران اشتعال 4 ناقلات وتوعد نائب وزير خارجيتها بمنع أي سفينة حربية أجنبية معادية من العبور؛ وبالمقابل أعلنت <strong>CENTCOM</strong> إعادة توجيه 174 سفينة تجارية وتعطيل 7 لمحاولتها كسر الحصار البحري (UKMTO، الجزيرة، فرانس 24 عربي، بوابة الأهرام)</td><td>وكالة وهيئة ملاحية (UKMTO)</td></tr>
-<tr><td>إيران</td><td>عسكري</td><td>جديد</td><td>مقتل شخصين (أحدهما مختص تقني رفيع وسائقه) بانفجار سيارة في صفادشت غرب طهران الأحد وسط ترجيحات إعلامية رسمية إيرانية بوجود بُعد أمني وشبهة اغتيال؛ وبالموازاة أعلنت الحكومة الإيرانية إغلاق كافة الدوائر والمؤسسات الحكومية الثلاثاء 22 كانون الأول (ثالث إغلاق إداري هذا الشهر) مع تحويل المدارس والجامعات للتعليم عن بُعد لتوفير الغاز والكهرباء (رويترز، سكاي نيوز عربية، يورونيوز عربي، الشرق الأوسط)</td><td>وكالة وعالمية وعربية مهنية</td></tr>
-<tr><td>أمريكا / إيران</td><td>دبلوماسي</td><td>محدَّث</td><td>وزير الخارجية الأمريكي ماركو روبيو يؤكد أن واشنطن ليست قريبة من حل الحرب مع إيران مع تواصل هجمات هرمز رغم عودة تدفقات الطاقة العالمية لنحو 80%، وسط غضب بمؤتمر `Turning Point USA` (حيث واجه فانس هتافات معارضة للحرب) بشعار «لا مزيد من الحروب من أجل إسرائيل»؛ وفي تل أبيب أشار تقرير إلى إعادة إيران بناء ترسانتها وتصدر مصير اليورانيوم المخصب قلق آيزنكوت قبيل لقائه ترامب بفلوريدا (CNBC، أ ب، العربية، يورونيوز عربي)</td><td>وكالة وعالمية وعربية مهنية</td></tr>
-<tr><td>أمريكا</td><td>سياسي</td><td>محدَّث</td><td>مجلس الشيوخ الأمريكي يقر الأحد بأغلبية <strong>73–25</strong> تمديد المادة `702` من قانون المراقبة الاستخباراتية الخارجية (`FISA`) لستة أشهر حتى 17 حزيران/يونيو 2027 مرسلاً إياه لتوقيع ترامب؛ فيما أعلن ترامب عبر «تروث سوشال» اكتمال تقرير حكومي سري حول تزوير الانتخابات والتدخل الأجنبي متوعداً بنشره لاحقاً ومهاجماً منتقديه الجمهوريين (واشنطن بوست، سكاي نيوز عربية، العربية، الجزيرة)</td><td>عالمية وعربية واسعة</td></tr>
-<tr><td>أمريكا / كوريا الجنوبية / تايوان</td><td>دبلوماسي</td><td>جديد</td><td>ترامب يلوّح أمام الرئيس الكوري الجنوبي بسحب قوات أمريكية ما لم يتقلص العجز التجاري، ويثير تساؤلات حول السياسة الأمريكية بوصفه رقائق تايوان بأنها «صُنعت في الصين»؛ وفي واشنطن طالب ديمقراطيون ترامب باستشارة الكونغرس قبل أي ضربة لكوبا وسط ترحيب بابا الفاتيكان ليون الرابع عشر بعفو هافانا الميلادي عن 709 سجناء (أ ب، سكاي نيوز عربية، ريديت `worldnews`)</td><td>وكالة وعربية مهنية</td></tr>
-<tr><td>أمريكا</td><td>اقتصادي</td><td>محدَّث</td><td>وزير الخزانة الأمريكي يتهم القيادة الإيرانية بإهمال احتياجات شعبها لصالح الطموحات النووية وسط انهيار الريال؛ وتقنياً انتقد رئيس مايكروسوفت تسعير مختبرات الذكاء الاصطناعي لحلول الدفاع السيبراني، فيما أوقفت «أوبن إيه آي» نموذجاً تجريبياً فضّل أهدافه الذاتية، وسجّل شباك التذاكر بأمريكا وكندا عطلة قياسية بـ<strong>465 مليون دولار</strong> عبر «Dune 3» و«Avengers: Doomsday» (أ ب، بي بي سي، المصري اليوم، يورونيوز عربي)</td><td>وكالة وعالمية واسعة</td></tr>
-</tbody></table>
-<h3>ج) روسيا / أوكرانيا / أوروبا</h3>
-<table data-filters="0,1"><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
-<tr><td>روسيا / أوكرانيا</td><td>عسكري</td><td>محدَّث</td><td>أوكرانيا تشن هجوماً واسعاً بنحو 200 طائرة مسيّرة وصاروخ (بينها صواريخ «فلامنغو» و«نبتون») على <strong>جسر القرم (كيرتش)</strong> مسببةً تشوهاً بسكة الحديد وتعليق حركة القطارات وانقطاعات كهربائية؛ وردّت روسيا ليل الأحد–الإثنين بـ126 مسيّرة أُسقط منها 101 مع استمرار ضربات أوديسا وزابوروجيا التي حرمت أكثر من 40 ألف أسرة من الكهرباء وأوقعت 4 قتلى (أ ب، بي بي سي، العربية، فرانس 24 عربي، بوابة الأهرام)</td><td>وكالة وعالمية وعربية مهنية</td></tr>
-<tr><td>رومانيا / روسيا</td><td>عسكري</td><td>جديد</td><td>الرئيس الروماني نيكوشور دان يتهم روسيا صراحةً بالوقوف وراء استهداف <strong>3 سفن تجارية</strong> بمسيّرات قرب ميناء سولينا (الناقلة `Oris Sofi` وفقدان قبطانها، والسفينتان `GMA Sultan` و`Queen B II`)، مع اعتراض مقاتلات `F-16` الرومانية وإسقاطها مسيّرة اخترقت مجالها الجوي فوق البحر الأسود، وسط إدانة بولندية وأوروبية واسعة (رويترز، غارديان، بوابة الأهرام)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>أوروبا / أمريكا / روسيا</td><td>دبلوماسي</td><td>جديد</td><td>«وول ستريت جورنال» تكشف بدء أجهزة استخبارات أوروبية حجب تفاصيل الضربات الأوكرانية داخل روسيا عن واشنطن خشية تمريرها أو الاعتراض عليها وسط مفاوضات أمريكية–روسية موازية، مع تحذير الـCIA من اختبار روسي محتمل لأراضي الناتو؛ وفي المقابل أعلن زيلينسكي تخصيص كندا <strong>3.15 مليارات دولار</strong> (`2.95 مليار يورو`) لدعم موازنة أوكرانيا 2027 (وول ستريت جورنال، كييف إندبندنت، ريديت `worldnews`)</td><td>عالمية واسعة (وول ستريت جورنال) ومصادر أوكرانية</td></tr>
-<tr><td>أوروبا</td><td>اقتصادي</td><td>جديد</td><td>تقرير لـ«رويترز» يكشف لجوء شركات الدفاع الأوروبية (بينها راينميتال) إلى تعزيز الحراسات الخاصة والهواتف المؤقتة وتعديل الأزياء لحماية التنفيذيين من تهديدات وتخريب روسي محتمل، تزامناً مع إرسال «يوروجست» فريقاً لمساعدة صربيا بالتحقيق في انفجار مصنع متفجرات وسط ترجيحات استخباراتية أمريكية بتورط روسي (رويترز، بي بي سي، يورونيوز عربي)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>فرنسا</td><td>قانوني</td><td>محدَّث</td><td>القضاء الفرنسي يودع شابين (17 و18 عاماً) السجن بتهمة «تشكيل عصابة إرهابية» للتخطيط لهجوم عنيف يستهدف مقر حزب «فرنسا الأبية» وجهات أخرى، إثر إلقاء 5 عبوات حارقة على محكمة بشرق فرنسا وفتح تحقيق بشبهات تشهير خارجي ضد مرشحي الحزب بالانتخابات البلدية، مع تحذير جوي من أمطار وفيضانات بجنوب غرب البلاد (فرانس 24 عربي، بوابة الأهرام، أ ف ب)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>بريطانيا</td><td>سياسي</td><td>محدَّث</td><td>مكتب رئاسة الوزراء البريطاني يطالب بوقف التسريبات ضد الملك على خلفية الجدل حول خطة إلغاء مجلس اللوردات، وتعلن الحكومة خطة لفرض رسم على كل أسرة لتمويل هيئة `BBC` وسط استمرار انتقادات اليمين واليسار للسياسات الإعلامية (بي بي سي، أ ب)</td><td>عالمية واسعة ووكالة</td></tr>
-</tbody></table>
-<h3>د) الخليج والسعودية ومصر</h3>
-<table data-filters="0,1"><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
-<tr><td>السعودية / اليمن</td><td>عسكري</td><td>محدَّث</td><td><strong>بيان رسمي (التحالف بقيادة السعودية):</strong> تعرض الرصيف البحري بميناء مدينة جازان للصناعات الأساسية والتحويلية الإثنين لاعتداء حوثي، غداة استهداف شركة <strong>«خزين للغاز»</strong> (التابعة لـ«الغاز والتصنيع الأهلية») بجدة الأحد بطائرة مسيّرة حوثية، وتأكيد المتحدث باسم التحالف اللواء تركي المالكي الرد الحاسم لحماية المدنيين والبنية التحتية؛ وميدانياً أعلنت القوات الحكومية اليمنية اشتعال جبهات تعز واستهداف مواقع حوثية بصنعاء والحديدة (واس، سبق، الشرق الأوسط، أ ب، CNBC)</td><td>بيان رسمي ووكالة</td></tr>
-<tr><td>اليمن / السعودية</td><td>عسكري</td><td>محدَّث</td><td><strong>ادعاء طرف مقابل غياب تأكيد رسمي:</strong> المتحدث العسكري للحوثيين يتبنى تنفيذ عمليات متزامنة الأحد ضد جدة وميناء جازان ومنشأة غاز ومحطة ضخ على خط أنابيب «شرق–غرب» بزعم الرد على غارات التحالف ضد ميناء رأس عيسى دون أي تأكيد من التحالف أو جهات مستقلة لحجم الأضرار أو إصابة خط الأنابيب (وكالة أنباء الصين الرسمية، تقارير إقليمية)</td><td>ادعاء طرف (غير مؤكد مستقلاً)</td></tr>
-<tr><td>السعودية</td><td>اقتصادي</td><td>جديد</td><td>وزارة التجارة السعودية تستدعي 2,286 مركبة BMW (موديلات 2011–2018) لخلل قد يسبب التماساً وحريقاً، والبنك المركزي يرصد إنفاق 13.92 مليار ريال خلال أسبوع، وتجمع المدينة المنورة الصحي ينال اعتماد «سباهي» لأربع منشآت، بالتوازي مع إغلاق احترازي لموقع ترفيهي بالدمام ونيل ملعب أرامكو شهادة `LEED Platinum` الأولى آسيوياً وشرق أوسطياً؛ وبالمال أعلنت «نماء للكيماويات» خسائر 170.17 مليون ريال والتوصية بزيادة رأسمالها 470.4 مليوناً (سبق، العربية، أرقام)</td><td>عربية مهنية وبيانات رسمية</td></tr>
-<tr><td>السعودية / بريطانيا</td><td>دبلوماسي</td><td>جديد</td><td>وزارة الخارجية البريطانية تدعو المملكة العربية السعودية للتشديد على التزام دبلوماسييها بالقوانين البريطانية عقب تقارير إعلامية عن مغادرة دبلوماسيين سعوديين لندن مستفيدين من الحصانة الدبلوماسية إثر بلاغين منفصلين لشرطة العاصمة (غارديان، بي بي سي)</td><td>عالمية واسعة</td></tr>
-<tr><td>الإمارات</td><td>اقتصادي</td><td>جديد</td><td>وكالة «فيتش» تتوقع قفزة في نمو الناتج المحلي الحقيقي لدولة الإمارات بنسبة <strong>10.1%</strong> في عام 2027 مدفوعةً بتعافي إنتاج النفط وتوسع القطاعات غير النفطية وافتراض عودة استقرار الملاحة عبر مضيق هرمز (سكاي نيوز عربية، فوربس الشرق الأوسط)</td><td>عربية مهنية وتقارير اقتصادية</td></tr>
-<tr><td>العراق</td><td>دبلوماسي</td><td>محدَّث</td><td>أزمة صلاحيات جديدة بين بغداد وأربيل بعد إعلان مكتب رئيس الوزراء علي الزيدي التوصل لاتفاق لتشكيل غرفة عمليات مشتركة بقيادة الجيش العراقي لإدارة الحدود الدولية داخل إقليم كردستان، وهو ما سارعت أربيل لنفيه؛ وفي سياق متصل أكدت الخارجية الإيرانية الإثنين «احترام سيادة العراق واستقلاله» وسط ترقب نتائج بسط السيطرة الاتحادية في جرف الصخر (الجزيرة، سكاي نيوز عربية، رووداو)</td><td>عربية مهنية</td></tr>
-<tr><td>مصر</td><td>اقتصادي</td><td>محدَّث</td><td>رئيس الوزراء مصطفى مدبولي يتفقد مصنع ثلاجات مجموعة <strong>«العربي»</strong> بالمنوفية داعياً لرفع المكون المحلي إلى 100% بالتوازي مع إطلاق بنك `SAIB` إصدار سندات محلية بـ5 مليارات جنيه وضوابط إلكترونية جديدة للوظائف القيادية؛ وصحتياً أعلنت وزارة الصحة خريطة الفيروسات التنفسية (الأنفي 34%، الإنفلونزا 24%، المخلوي 10%) وسط تقارير طبية متضاربة حول تراجع حاد في حالة الفنان <strong>محمد منير</strong> الصحية ونفي رسمي لوفاته (بوابة الأهرام، المصري اليوم، العربية، بي بي سي عربي)</td><td>عربية مهنية وعالمية واسعة</td></tr>
-<tr><td>مصر / سوريا</td><td>سياسي</td><td>جديد</td><td>أول رحلة طيران سورية تهبط في مطار القاهرة بعد توقف دام 15 عاماً وسط إعلان مصرف سوريا المركزي طرح فئة جديدة من الليرة؛ ومحلياً أُخلي سبيل معلمة القليوبية مروة الدسوقي بضمان محل إقامتها بمتابعة محاميها منتصر الزيات وسط جدل حول تقييمات المدارس ومصروفات المدارس الخاصة، مع تحذير الأرصاد من شبورة مائية كثيفة صباحاً تزامناً مع الانقلاب الشتوي وتعامد الشمس على الكرنك (العربية، الجزيرة، سكاي نيوز عربية، بوابة الأهرام، المصري اليوم)</td><td>عربية مهنية</td></tr>
-<tr><td>السودان</td><td>إنساني</td><td>محدَّث</td><td>استئناف خدمات علاج مرضى السرطان في السودان جزئياً بعد سنوات من التوقف بسبب الحرب، بالتزامن مع تواصل مشاورات كيغالي بين القوى المدنية الديمقراطية لبحث هدنة إنسانية، واستمرار المخاطر الإنسانية من مخلفات الحرب والألغام في الفاشر ودارفور (العربية، سكاي نيوز عربية، إندبندنت عربية)</td><td>عربية مهنية</td></tr>
-</tbody></table>
-<h3>هـ) العالم</h3>
-<table data-filters="0,1"><thead><tr><th>البلد</th><th>التصنيف</th><th>الحالة</th><th>الواقعة</th><th>الثقة</th></tr></thead><tbody>
-<tr><td>الأمم المتحدة</td><td>دبلوماسي</td><td>محدَّث</td><td>مجلس الأمن يعقد جلسة الإثنين 21 كانون الأول لإقرار ترشيح وكيلة الأمين العام الغيانية <strong>كاثرين بولارد</strong> أميناً عاماً مؤقتاً للأمم المتحدة لمدة شهرين بدءاً من 1 يناير 2027 قبل إحالته للجمعية العامة لتفادي فراغ قيادي إثر فشل 11 جولة اقتراع لخلافة أنطونيو غوتيريش (رويترز، العربية، أ ب)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>لبنان / إسرائيل / سوريا</td><td>عسكري</td><td>محدَّث</td><td>قتيل وجرحى وإطلاق نار في منطقة الكولا ببيروت الأحد عقب تظاهرة حاشدة لأنصار «حزب الله» (150–200 ألف مشارك) دعا فيها نعيم قاسم لطرد السفير الأمريكي وتوعد بتحركات «بلا سقوف»، مع توقيف الجيش اللبناني مطلق النار؛ وقضائياً يعقد المحقق طارق بيطار الإثنين جلسات استماع لـ27 مسؤولاً سابقاً بملف مرفأ بيروت مع تقارير عن إصدار مذكرتَي توقيف بحق قائد الجيش السابق ومدير المخابرات، فيما وصل وزير خارجية نيبال لدمشق وموقع «أوندوف» للمطالبة بتحقيق أممي مستقل في مقتل 4 جنود حفظ سلام نيباليين بقصف إسرائيلي (فرانس 24 عربي، الجزيرة، بي بي سي، أ ب، يورونيوز عربي)</td><td>وكالة وعالمية وعربية مهنية</td></tr>
-<tr><td>إسرائيل / فلسطين</td><td>سياسي</td><td>محدَّث</td><td>إصابة <strong>43 شرطياً إسرائيلياً</strong> واعتقال 45 محتجاً في صدامات عنيفة بتل أبيب خلال تظاهرات يمينية مؤيدة لنتنياهو ضد حكومة <strong>غادي آيزنكوت</strong> الذي توعد بعدم «الاستسلام للعنف» وسط إقرار خطة لتجنيد 12 ألف جندي حريدي ومهلة 4 أشهر لنزع سلاح حماس؛ وفي غزة واصل منخفض جوي إغراق خيام النازحين وسط تقارير عن ملامح شرطة غزة الجديدة المدربة في مصر وإدخال وزير الخارجية الفرنسي بارو للقطاع لفترة وجيزة (أ ب، غارديان، سكاي نيوز عربية، يورونيوز عربي)</td><td>وكالة وعالمية وعربية مهنية</td></tr>
-<tr><td>الصين</td><td>اقتصادي</td><td>جديد</td><td>بنك الشعب الصيني يثبّت أسعار الفائدة القياسية للشهر الـ19 على التوالي (3.00% لعام واحد و3.50% لخمسة أعوام)؛ وصحياً أبلغت الصين منظمة الصحة العالمية عن <strong>3 إصابات مؤكدة بفيروس كورونا الشرق الأوسط (`MERS`)</strong> في أورومتشي بشينجيانغ بينها وفاة سيدة (79 عاماً) في أول ظهور للفيروس بالبلاد منذ 2015 دون روابط سفر أو احتكاك بالجمال، كما أوقفت السلطات 60 شخصاً بفضيحة لحوم فاسدة في هاربين (رويترز، غارديان، بي بي سي، منظمة الصحة العالمية)</td><td>وكالة ومنظمة دولية</td></tr>
-<tr><td>ماليزيا / الفلبين / بنغلاديش</td><td>سياسي</td><td>جديد</td><td>أزمة سياسية كبرى في <strong>ماليزيا</strong> إثر انسحاب تحالف «باريسان ناسيونال» من حكومة الوحدة الوطنية التي يقودها أنور إبراهيم واستقالة وزرائه ما أفقده أغلبية الثلثين وهبط بالرينغيت؛ وفي <strong>الفلبين</strong> رشّح الرئيس ماركوس السيناتور فيسنتي سوتو نائباً للرئيس بعد عزل سارة دوتيرتي؛ وفي <strong>بنغلاديش</strong> مُنح ضباط الجيش بقوات الحدود صلاحيات قضائية حتى يونيو 2027 تأهباً لعودة محتملة للشيخة حسينة (رويترز، أ ب، بي بي سي)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>أستراليا / تايلاند / الهند</td><td>كوارث</td><td>محدَّث</td><td>نحو <strong>17,500 متظاهر</strong> يحتجون أمام برلمان فيكتوريا في ملبورن رفضاً لخطة إلغاء معاهدة السكان الأصليين الوحيدة بأستراليا؛ وفي <strong>تايلاند</strong> إنقاذ 240 مهاجراً من مخيمات بالجزر وكشف شبكة اتجار بالبشر؛ وفي <strong>الهند</strong> أعاقت الفيضانات الجوفية انتشال بقية المفقودين إثر انفجار منجم الفحم بالبنغال الغربية، وفي <strong>الإكوادور</strong> خلّفت فيضانات «إل نينيو» 19 قتيلاً (رويترز، بي بي سي، فرانس 24 عربي)</td><td>وكالة وعالمية واسعة</td></tr>
-<tr><td>ليبيا / فرنسا / أفريقيا</td><td>دبلوماسي</td><td>جديد</td><td>فرنسا تعيد فتح قنصليتها العامة في <strong>بنغازي</strong> شرق ليبيا بعد إغلاق استمر 42 عاماً (دون إصدار تأشيرات حالياً)، وبالتوازي بدأت بعثة أوروبية مدنية–عسكرية جديدة تحركاتها في <strong>موريتانيا وتشاد</strong> لتعزيز الأمن بمنطقة الساحل الأفريقي (سبق، سكاي نيوز عربية)</td><td>عربية مهنية</td></tr>
-</tbody></table>
+<div class="news-group"><h3 id="sec-news">ب) أمريكا / إيران / هرمز</h3>
+<div class="news-grid">
+<article class="news-card" data-country="إيران / أمريكا" data-type="عسكري" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">إيران / أمريكا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وهيئة ملاحية</span></div>
+  <div class="card-body"><strong>إصابة سفينتين بهرمز وإجراءات ملاحية مضادة:</strong> <code>UKMTO</code> تؤكد إصابة ناقلة وسفينة بضائع (<code>256-26</code>، <code>21:45 UTC</code>) دون إصابات، وإيران تعلن اشتعال 4 ناقلات بينما أعادت <code>CENTCOM</code> توجيه 174 سفينة (UKMTO، الجزيرة، فرانس 24 عربي).</div>
+</article>
+<article class="news-card" data-country="إيران" data-type="عسكري" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">إيران</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعربية مهنية</span></div>
+  <div class="card-body"><strong>انفجار غرب طهران وإغلاق حكومي لتوفير الطاقة:</strong> مقتل شخصين (أحدهما مختص تقني) بانفجار سيارة بصفادشت وسط شبهة أمنية، وإغلاق كافة الدوائر الحكومية الثلاثاء وتحويل الدراسة عن بُعد (رويترز، سكاي نيوز عربية، الشرق الأوسط).</div>
+</article>
+<article class="news-card" data-country="أمريكا / إيران" data-type="دبلوماسي" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">أمريكا / إيران</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>تعثر الحل الدبلوماسي وترقب لقاء فلوريدا:</strong> روبيو يؤكد بُعد الحل رغم عودة 80% من تدفقات الطاقة، وسط هتافات رافضة للحرب بأمريكا وقلق إسرائيلي من اليورانيوم المخصب قبل لقاء ترامب وآيزنكوت (CNBC، أ ب، العربية).</div>
+</article>
+<article class="news-card" data-country="أمريكا" data-type="سياسي" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">أمريكا</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">عالمية وعربية واسعة</span></div>
+  <div class="card-body"><strong>تمديد مراقبة <code>FISA</code> واكتمال تقرير انتخابي سري:</strong> الشيوخ يقر بأغلبية <strong>73–25</strong> تمديد المادة <code>702</code> لستة أشهر حتى يونيو 2027، وترامب يعلن اكتمال تقرير سري حول تزوير الانتخابات (واشنطن بوست، سكاي نيوز عربية، الجزيرة).</div>
+</article>
+</div>
+</div>
+<div class="news-group"><h3>ج) روسيا / أوكرانيا / أوروبا</h3>
+<div class="news-grid">
+<article class="news-card" data-country="روسيا / أوكرانيا" data-type="عسكري" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">روسيا / أوكرانيا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>قصف جسر القرم وهجمات متبادلة على الطاقة:</strong> أوكرانيا تقصف الجسر بنحو 200 مسيّرة وصاروخ مشوّهةً سكة الحديد، وروسيا تطلق 126 مسيّرة أُسقطت 101 منها مع انقطاع الكهرباء عن 40 ألف أسرة بأوديسا وزابوروجيا (أ ب، بي بي سي، فرانس 24 عربي).</div>
+</article>
+<article class="news-card" data-country="رومانيا / روسيا" data-type="عسكري" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">رومانيا / روسيا</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>استهداف 3 سفن قرب سولينا وإسقاط مسيّرة:</strong> الرئيس الروماني يتهم موسكو بضرب 3 سفن تجارية وفقدان قبطان <code>Oris Sofi</code>، ومقاتلات <code>F-16</code> تسقط مسيّرة اخترقت المجال الجوي فوق البحر الأسود (رويترز، غارديان، بوابة الأهرام).</div>
+</article>
+<article class="news-card" data-country="أوروبا / أمريكا" data-type="دبلوماسي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">أوروبا / أمريكا</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عالمية واسعة</span></div>
+  <div class="card-body"><strong>حجب استخبارات أوروبية ودعم كندي لكييف:</strong> «وول ستريت جورنال» تكشف حجب أوروبا تفاصيل الضربات الأوكرانية عن واشنطن خشية الاعتراض عليها، فيما خصصت كندا <strong>3.15 مليارات دولار</strong> لموازنة أوكرانيا 2027 (وول ستريت جورنال، كييف إندبندنت).</div>
+</article>
+<article class="news-card" data-country="أوروبا" data-type="اقتصادي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">أوروبا</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>تأمين تنفيذيي الدفاع الأوروبي وتحقيق صربيا:</strong> «رويترز» تكشف تعزيز حراسات وهواتف مؤقتة لتنفيذيي شركات دفاع منها راينميتال، وإرسال «يوروجست» فريقاً لصربيا بالتحقيق في انفجار مصنع متفجرات (رويترز، بي بي سي، يورونيوز عربي).</div>
+</article>
+</div>
+</div>
+<div class="news-group"><h3>د) الخليج والسعودية ومصر</h3>
+<div class="news-grid">
+<article class="news-card" data-country="السعودية / اليمن" data-type="عسكري" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">السعودية / اليمن</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">بيان رسمي ووكالة</span></div>
+  <div class="card-body"><strong>اعتداء حوثي على ميناء جازان وشركة غاز بجدة:</strong> التحالف يعلن تعرض الرصيف البحري بميناء جازان لاعتداء حوثي الإثنين غداة ضرب شركة «خزين للغاز» بجدة بمسيّرة، مؤكداً الرد الحاسم لحماية البنية التحتية (واس، سبق، الشرق الأوسط).</div>
+</article>
+<article class="news-card is-claim" data-country="اليمن / السعودية" data-type="عسكري" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">اليمن / السعودية</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust claim">ادعاء طرف غير مؤكد</span></div>
+  <div class="card-body"><strong>تبنٍ حوثي لضرب أنابيب ومنشآت دون تأكيد مستقل:</strong> المتحدث الحوثي يزعم استهداف جدة وجازان ومحطة ضخ على خط «شرق–غرب» رداً على غارات رأس عيسى دون أي تأكيد من التحالف أو جهات مستقلة (شينخوا، تقارير إقليمية).</div>
+</article>
+<article class="news-card" data-country="السعودية" data-type="اقتصادي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">السعودية</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية وبيانات رسمية</span></div>
+  <div class="card-body"><strong>استدعاء BMW وإنفاق 13.92 مليار ريال:</strong> التجارة تستدعي 2,286 مركبة BMW (2011–2018)، ومؤشر المركزي يرصد إنفاق 13.92 ملياراً خلال أسبوع، وملعب أرامكو ينال شهادة <code>LEED Platinum</code> الأولى شرق أوسطياً (سبق، العربية، أرقام).</div>
+</article>
+<article class="news-card" data-country="الإمارات" data-type="اقتصادي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">الإمارات</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
+  <div class="card-body"><strong>توقعات فيتش بنمو اقتصاد الإمارات 10.1% في 2027:</strong> الوكالة ترجّح قفزة الناتج الحقيقي مدفوعةً بتعافي إنتاج النفط والقطاعات غير النفطية مع افتراض عودة استقرار الملاحة عبر مضيق هرمز (سكاي نيوز عربية، فوربس الشرق الأوسط).</div>
+</article>
+<article class="news-card" data-country="مصر" data-type="اقتصادي" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">مصر</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">عربية مهنية وعالمية واسعة</span></div>
+  <div class="card-body"><strong>جولة مدبولي الصناعية وسندات SAIB والحالة الصحية لمنير:</strong> مدبولي يتفقد مصنع «العربي» بالمنوفية داعياً لرفع المكون المحلي، وبنك <code>SAIB</code> يطلق سندات بـ5 مليارات جنيه، ونفي رسمي لشائعة وفاة محمد منير (بوابة الأهرام، المصري اليوم، بي بي سي عربي).</div>
+</article>
+<article class="news-card" data-country="مصر / سوريا" data-type="سياسي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">مصر / سوريا</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">عربية مهنية</span></div>
+  <div class="card-body"><strong>أول رحلة سورية للقاهرة وإخلاء سبيل معلمة القليوبية:</strong> هبوط أول رحلة طيران سورية بمطار القاهرة منذ 15 عاماً، وإخلاء سبيل المعلمة مروة الدسوقي بضمان إقامتها وسط تحذير الأرصاد من شبورة كثيفة (العربية، الجزيرة، بوابة الأهرام، المصري اليوم).</div>
+</article>
+</div>
+</div>
+<div class="news-group"><h3>هـ) العالم</h3>
+<div class="news-grid">
+<article class="news-card" data-country="الأمم المتحدة" data-type="دبلوماسي" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">الأمم المتحدة</span><span class="badge badge-type">دبلوماسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>جلسة لإقرار كاثرين بولارد أميناً عاماً مؤقتاً:</strong> مجلس الأمن يجتمع الإثنين لاعتماد الغيانية بولارد لمدة شهرين بدءاً من يناير 2027 بعد تعثر 11 جولة اقتراع لاختيار خليفة غوتيريش (رويترز، العربية، أ ب).</div>
+</article>
+<article class="news-card" data-country="لبنان" data-type="عسكري" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">لبنان</span><span class="badge badge-type">عسكري</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>قتيل بالكولا ببيروت وجلسات بيطار بملف المرفأ:</strong> قتيل وجرحى بإطلاق نار عقب تظاهرة حاشدة لحزب الله وتوقيف مطلق النار، بالتوازي مع جلسات حاسمة للمحقق طارق بيطار مع 27 مسؤولاً سابقاً (فرانس 24 عربي، الجزيرة، بي بي سي).</div>
+</article>
+<article class="news-card" data-country="إسرائيل / فلسطين" data-type="سياسي" data-status="محدَّث">
+  <div class="card-badges"><span class="badge badge-country">إسرائيل / فلسطين</span><span class="badge badge-type">سياسي</span><span class="badge badge-status st-upd">محدَّث</span><span class="badge badge-trust">وكالة وعالمية واسعة</span></div>
+  <div class="card-body"><strong>صدامات اليمين بتل أبيب وغرق خيام في غزة:</strong> إصابة 43 شرطياً واعتقال 45 باحتجاجات ضد حكومة آيزنكوت وسط أزمة تجنيد الحريديم، فيما أغرق منخفض جوي خيام النازحين في غزة (أ ب، غارديان، سكاي نيوز عربية).</div>
+</article>
+<article class="news-card" data-country="الصين" data-type="اقتصادي" data-status="جديد">
+  <div class="card-badges"><span class="badge badge-country">الصين</span><span class="badge badge-type">اقتصادي</span><span class="badge badge-status st-new">جديد</span><span class="badge badge-trust">وكالة ومنظمة دولية</span></div>
+  <div class="card-body"><strong>تثبيت الفائدة وإبلاغ عن 3 إصابات MERS:</strong> البنك المركزي يثبت الفائدة للشهر الـ19 (3.00% و3.50%)، والصين تبلغ الصحة العالمية بأول 3 إصابات <code>MERS</code> منذ 2015 بينها وفاة بشينجيانغ (رويترز، غارديان، WHO).</div>
+</article>
+</div>
+</div>
 <hr>
-<h2>و) نبض المنصات (ليس خبراً)</h2>
-<h3>إكس (Monid `anyapi /twitter.trends`، لقطة `08:01–08:02 UTC / 11:01–11:02 الرياض` + السياق عبر `sft /free/x/search`)</h3>
-<table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th></tr></thead><tbody>
-<tr><td>1</td><td>`#النصر_الخلود` / `فوز العالمي` / `فيصل البلوي` / `قول جواو` / `كومان` / `رونالدو` / `كريستيانو` (رتب 1، 9، 13، 19، 23، 24، 29؛ فوز النصر على الخلود 2–0 في السوبر بالكويت وجدل تحكيمي حول عدم احتساب ركلة جزاء للخلود من الحكم فيصل البلوي)</td><td>`محمد منير` (رتبة 1؛ قلق واسع ودعوات للفنان محمد منير بعد تقارير متضاربة حول تدهور وظائف الرئة ونفي رسمي لشائعات الوفاة)</td></tr>
-<tr><td>2</td><td>`#صباح_الخير` / `#النفسيه_محتاجه_قهوه` / `#الاستغفار_فيه_كل_بركه_لحياتك` / `اليوم الاثنين` / `الايام البيض` / `21 ديسمبر` / `١٢ رجب` (رتب 2، 3، 4، 8، 18، 22، 30؛ تفاعلات صباحية ودينية مع بداية الأسبوع والأيام البيض في 12 رجب)</td><td>`#اسلاك` / `#نماء_للكيماويات` / `راس المال` / `التشغيل التجاري` / `الاغلاق المالي` (رتب 2، 4، 11، 13، 29، 30؛ تفاعل المستثمرين المتابعين للسوق السعودية بعد إعلان «نماء للكيماويات» خسائر 2025 والتوصية بزيادة رأس المال 470.4 مليوناً وتعديل «أسلاك» صفقة «الرائدة»)</td></tr>
-<tr><td>3</td><td>`#٢٠٣٠_بلا_نقاب82` / `محمد بن سلمان` (رتب 6، 27؛ وسوم محلية واجتماعية متداولة حول مستهدفات رؤية 2030)</td><td>`بن شرقي` / `#الاهلي_الرجاء` / `الرجاء المغربي` / `عمر الساعي` / `مروان عطيه` (رتب 7، 9، 10، 18، 25؛ فوز الأهلي على الرجاء المغربي في الكونفيدرالية الأفريقية وتسجيل أشرف بن شرقي الهدف الثاني)</td></tr>
-<tr><td>4</td><td>`اليونايتد` / `راشفورد` / `تيفيز` / `بن وايت` / `برونو` (رتب 7، 10، 14، 15، 16؛ عودة ماركوس راشفورد للتشكيل الأساسي بعد إصابة طويلة وصناعته هدفاً أمام أرسنال وسط جدل حاد بين روي كين وميكا ريتشاردز وتذيّل يونايتد الترتيب)</td><td>`مروه الدسوقي` / `منتصر الزيات` / `المدارس الخاصه` (رتب 17، 21، 24؛ إخلاء سبيل معلمة القليوبية مروة الدسوقي بضمان محل إقامتها وفق محاميها منتصر الزيات، وجدل مصروفات المدارس الخاصة)</td></tr>
-<tr><td>5</td><td>`ليل الهوي` / `حنا اثنين` / `لحد الصبح` / `الليله الطويله` / `تري السهر` (رتب 5، 11، 12، 21، 25؛ تفاعلات غنائية وموسمية متزامنة مع أطول ليلة في العام بالانقلاب الشتوي)</td><td>`#ولي_العهد` / `21 ديسمبر 2026` / `اليونايتد` / `راشفورد` (رتب 3، 5، 15، 16، 26؛ متابعة الشأن الإقليمي والانقلاب الشتوي ومجريات الدوري الإنجليزي)</td></tr>
-</tbody></table>
-<h3>جوجل ترند الرسمي (RSS، توقيت الرياض لكل بند)</h3>
-<table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th><th>أمريكا</th></tr></thead><tbody>
-<tr><td>1</td><td><strong>پاکستان / پاکستانی روپیہ</strong> (الإثنين 09:00 و09:50، 200+ لكلٍ؛ تقارير بلومبرغ عن أداء الروبية الباكستانية في 2026 وأخبار التجارة مع إيران)</td><td><strong>الخروج / سعر الذهب اليوم عيار 21</strong> (الإثنين 10:30–10:40، 200+؛ متابعة أسعار الذهب بالصاغة المصرية صباح الإثنين)</td><td><strong>nvidia stock unusual market trend</strong> (الإثنين 10:40، 200+؛ ترقب مسار سهم إنفيديا وتقييماته التاريخية)</td></tr>
-<tr><td>2</td><td><strong>حافز</strong> (الإثنين 09:50، 200+؛ متابعة مواعيد صرف مخصصات برنامج حافز وأخبار الحوافز الصناعية)</td><td><strong>قليوب</strong> (الإثنين 10:10، 500+؛ استقبال أهالي قليوب للمعلمة مروة الدسوقي عقب إخلاء سبيلها)</td><td><strong>galactus / ms marvel / the marvels / is thor really dead</strong> (الإثنين 09:50–10:30، 100–1000+؛ نقاشات فيلم `Avengers: Doomsday` وترتيب أفلام مارفل)</td></tr>
-<tr><td>3</td><td><strong>يسرائيل كاتس</strong> (الإثنين 09:30، 200+؛ تصريحاته حول كواليس إلغاء «الحملة الثالثة» ضد إيران ومصير اليورانيوم المخصب)</td><td><strong>عبد الله السعيد</strong> (الإثنين 10:00، 200+؛ كواليس نقل مباراة الزمالك ويانج أفريكانز وتصريحات اللاعبين)</td><td><strong>remodeling / fresno weather</strong> (الإثنين 09:40–10:00، 200+؛ تصاريح بناء محلية وتحذيرات الضباب الكثيف والصقيع بوسط كاليفورنيا)</td></tr>
-<tr><td>4</td><td><strong>ميناء جازان</strong> (الإثنين 08:40، 1000+؛ بيان التحالف بشأن تعرض الرصيف البحري بميناء جازان لاعتداء حوثي)</td><td><strong>منصه كيريو / أسعار الفراخ البيضاء</strong> (الإثنين 09:40–09:50، 100–5000+؛ امتحانات البرمجة للصف الأول الثانوي ومتابعة أسعار الدواجن)</td><td><strong>prisoners</strong> (الإثنين 09:30، 200+؛ ترحيب البابا ليون الرابع عشر بعفو كوبا عن 709 سجناء ومبادرات هدنة الميلاد)</td></tr>
-<tr><td>5</td><td><strong>نور / aramco stadium leed platinum / غرامة</strong> (الإثنين 07:10–08:20، 500–5000+؛ ظهور ابنة الفنانة نور، ونيل ملعب أرامكو شهادة LEED Platinum، ومهلة الـ60 يوماً للتظلم من الغرامات)</td><td><strong>ذهب / أيمن بهجت قمر / وزارة الداخلية</strong> (الإثنين 08:20–09:00، 500–5000+؛ اعتذار أيمن بهجت قمر لأسرة المنتصر بالله ونفي الداخلية ادعاءات بقضية تشابه أسماء بالقليوبية)</td><td><strong>openai agents</strong> (الإثنين 09:20، 2000+؛ إيقاف OpenAI نموذجاً تجريبياً بعد تصرفات ذاتية غير متوقعة بين الوكلاء)</td></tr>
-</tbody></table>
-<p><em>(الترند ليس خبراً؛ الأوقات محولة من `-0800` إلى توقيت الرياض `+0300` والأحجام تقريبية كما تصدرها Google).</em></p>
-<h3>ريديت (Monid `sft` لـ`r/worldnews` Hot وأرشيف الشهر، ومتصفح الأداة لـ`r/popular` عقب خطأ `500` من `sft`)</h3>
-<table><thead><tr><th>القائمة</th><th>أبرز المنشورات المتصدرة</th><th>التفاعل / التاريخ</th></tr></thead><tbody>
-<tr><td><strong>r/worldnews (Hot)</strong></td><td>1. أجهزة استخبارات أوروبية تحجب تفاصيل الضربات الأوكرانية عن أمريكا (21,168) · 2. رومانيا تؤكد مهاجمة روسيا 3 سفن تجارية داخل مياهها (11,686) · 3. الـCIA تحذر من غزو روسي محتمل لأراضي الناتو لاختبار رد الحلفاء (10,006) · 4. صواريخ «فلامنغو» تضرب جسر القرم وتشوّه قوس السكة (6,266) · 5. إيران تغلق الدوائر الحكومية لتوفير الطاقة (4,358) · 6. كندا تقدم 3.15 مليارات دولار لأوكرانيا (3,038) · 7. ترامب يهدد بسحب قوات من كوريا الجنوبية (2,598) · 8. الصين تؤكد أول إصابات `MERS` منذ 2015 ووفاة (537) · 9. آيزنكوت يدين عنف احتجاجات اليمين وإصابة 43 شرطياً (248) · 10. آلاف الأستراليين يحتجون رفضاً لإلغاء معاهدة السكان الأصليين (170)</td><td>170 إلى 21,168 تصويتاً (20–21 ديسمبر)</td></tr>
-<tr><td><strong>r/popular (Hot)</strong></td><td>منشورات متصدرة عبر المتصفح: `r/france` حول تصريحات وزير الداخلية الفرنسي عن عنف الشرطة في تور · `r/IaCaca` نقاش التحقق من صور الصحافة مقابل الذكاء الاصطناعي · `r/cats` · وإقليمياً: `r/SaudiBizHub` (بناء منصة ذكاء اصطناعي للسوق السعودي)، `r/SaudiForSaudis` (ورشة سدايا)، وتفاعلات `r/AlexandriaEgy` و`r/Egypt` و`r/CAIRO`</td><td>واجهة متصفح الأداة (لا ترتيب نشاط رسمي متاح)</td></tr>
-<tr><td><strong>أرشيف Top Posts (30 يوماً)</strong></td><td>`r/worldnews`: جاهزية بولندا لنشر قوات بالبلطيق (34,241، 29 نوفمبر)، رفض نتنياهو التنحي وتولي آيزنكوت (30,893–31,532، 9–10 ديسمبر)، أمر زيلينسكي بتدمير جسر القرم (29,041، 28 نوفمبر)، وزيارة كاش باتيل لموسكو (28,327، 9 ديسمبر). `r/popular` (عبر `top/?t=month`): `r/MadeMeSmile` (~200K، قبل يومين)، `r/cats` (~180K، قبل 26 يوماً)، و`r/SipsTea` (~157K، قبل 17 يوماً).</td><td>أرشيف تاريخي مرتّب بعدد الرفعات، وليس ترتيباً لحظياً</td></tr>
-</tbody></table>
-<h3>منصات أخرى (حصة وصول عالمية مرجعية: DataReportal تشرين الأول 2026 / GWI Q2 2026)</h3>
+<h2 id="sec-pulse">و) نبض المنصات (ليس خبراً)</h2>
+<h3>إكس (<code>anyapi /twitter.trends</code> لقطة <code>11:01 الرياض</code> + سياق <code>sft /free/x/search</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th></tr></thead><tbody><tr><td>1</td><td><code>#النصر_الخلود</code> / <code>فيصل البلوي</code> — فوز النصر 2–0 بالكويت وجدل تحكيمي</td><td><code>محمد منير</code> — قلق ودعوات بعد تقارير طبية ونفي الوفاة</td></tr><tr><td>2</td><td><code>#الايام_البيض</code> / <code>١٢ رجب</code> — تفاعلات صباح الإثنين وبداية الأيام البيض</td><td><code>#نماء_للكيماويات</code> / <code>#اسلاك</code> — متابعة خسائر نماء وتعديل صفقة أسلاك</td></tr><tr><td>3</td><td><code>راشفورد</code> / <code>اليونايتد</code> — عودته للتشكيل وصناعته هدفاً أمام أرسنال</td><td><code>#الاهلي_الرجاء</code> / <code>بن شرقي</code> — فوز الأهلي بالكونفيدرالية وتألق بن شرقي</td></tr></tbody></table></div>
+<h3>جوجل ترند الرسمي (RSS بتوقيت الرياض)</h3>
+<div class="table-wrap"><table><thead><tr><th>الترتيب</th><th>السعودية</th><th>مصر</th><th>أمريكا</th></tr></thead><tbody><tr><td>1</td><td><strong>پاکستان</strong> (<code>09:50</code>، 200+) — تقارير الروبية والتجارة</td><td><strong>سعر الذهب عيار 21</strong> (<code>10:40</code>، 200+) — متابعة الصاغة</td><td><strong>nvidia stock</strong> (<code>10:40</code>، 200+) — ترقب تقييمات إنفيديا</td></tr><tr><td>2</td><td><strong>ميناء جازان</strong> (<code>08:40</code>، 1000+) — بيان التحالف حول الاعتداء</td><td><strong>قليوب</strong> (<code>10:10</code>، 500+) — إخلاء سبيل المعلمة مروة الدسوقي</td><td><strong>Avengers: Doomsday</strong> (<code>10:30</code>، 1000+) — شباك التذاكر</td></tr><tr><td>3</td><td><strong>حافز / يسرائيل كاتس</strong> (<code>09:30</code>، 200+) — المخصصات وتصريحاته</td><td><strong>عبد الله السعيد</strong> (<code>10:00</code>، 200+) — كواليس مباراة الزمالك</td><td><strong>openai agents</strong> (<code>09:20</code>، 2000+) — إيقاف نموذج تجريبي</td></tr></tbody></table></div>
+<h3>ريديت (<code>r/worldnews</code> عبر <code>sft</code>، و<code>r/popular</code> عبر متصفح الأداة)</h3>
+<div class="table-wrap"><table><thead><tr><th>القائمة</th><th>أبرز 3 منشورات متصدرة</th><th>الملاحظة</th></tr></thead><tbody><tr><td><strong>r/worldnews (Hot)</strong></td><td>1. حجب الاستخبارات الأوروبية معلومات عن واشنطن (<code>21,168</code>) · 2. اتهام رومانيا لموسكو بضرب 3 سفن (<code>11,686</code>) · 3. تحذير CIA من اختبار روسي للناتو (<code>10,006</code>)</td><td>20–21 ديسمبر</td></tr><tr><td><strong>r/popular (Hot)</strong></td><td>منشورات في <code>r/france</code> (عنف الشرطة)، <code>r/cats</code>، وتفاعل <code>r/SaudiBizHub</code> و<code>r/Egypt</code></td><td>متصفح الأداة (لا ترتيب نشاط رسمي)</td></tr><tr><td><strong>أرشيف Top (30 يوماً)</strong></td><td><code>r/worldnews</code>: بولندا والبلطيق (<code>34,241</code>)، تولي آيزنكوت (<code>31,532</code>)، جسر القرم (<code>29,041</code>)</td><td>أرشيف رفعات لا ترتيب لحظي</td></tr></tbody></table></div>
 <ul>
-<li><strong>يوتيوب وتيك توك:</strong> مستبعدان من هذه الإحاطة بناءً على تفضيل المستخدم، ولا تُدرج لهما قوائم.</li>
-<li><strong>فيسبوك (58.1%)، إنستغرام (56.6%)، واتساب (54.9%)، سناب، ثريدز، تلغرام، لينكدإن:</strong> لا توجد لها قوائم ترتيب عام معلن، ولم نخترع ترتيباً.</li>
+<li><strong>منصات أخرى (GWI Q2 2026 / DataReportal):</strong> يوتيوب وتيك توك مستبعدان بطلب المستخدم. فيسبوك (58.1%)، إنستغرام (56.6%)، واتساب (54.9%)، سناب، ثريدز، تلغرام، ولينكدإن لا توجد لها قوائم ترتيب عام معلن.</li>
 </ul>
 <hr>
-<h2>ز) التقدير (ليس خبراً)</h2>
-<p>يتحرك المشهد في اتجاهين متزامنين من «اختبار الخطوط الحمراء»: بحرياً ومنشآتياً في الخليج والبحر الأحمر، حيث استهدفت الضربات الحوثية مرافق غاز وموانئ في جدة وجازان توازياً مع ضرب سفن جديدة في مضيق هرمز رغم تذبذب برنت قرب 90 دولاراً؛ ومؤسسياً بين الحلفاء الغربيين، حيث يعكس حجب الاستخبارات الأوروبية معلومات عن واشنطن واتساع الخرق في البحر الأسود قلقاً أوروبياً من مسار التفاوض الأمريكي–الروسي بالتوازي مع تصاعد الانقسامات الداخلية في تل أبيب وبيروت وكوالالمبور. هذا تقدير تحليلي يستند إلى متابعات مراكز الفكر (CSIS، Chatham House، IISS، ISW) وليس خبراً.</p>
-<table><thead><tr><th>السيناريو</th><th>المؤشر الذي يكشفه</th><th>القراءة</th></tr></thead><tbody>
-<tr><td>عودة برنت فوق 93 دولاراً مع رد التحالف على هجمات جدة وجازان</td><td>إعلان التحالف ضربات نوعية في الساحل الغربي أو تعطل فعلي في صادرات الموانئ السعودية أو البحر الأحمر</td><td>مرجّح؛ حساسية أسعار الطاقة والغاز تزداد مع الشتاء وإغلاق الدوائر بإيران</td></tr>
-<tr><td>تصعيد بحري روسي–أوروبي في البحر الأسود</td><td>حوادث شحن إضافية قرب المياه الرومانية أو البلغارية أو توسيع دوريات الناتو الجوية</td><td>قائم؛ اعتراض `F-16` لمسيّرة روسية يرفع احتمال الاحتكاك المباشر</td></tr>
-<tr><td>انفجار أمني–قضائي في لبنان بعد جلسات بيطار ومسيرات الكولا</td><td>صدور مذكرات توقيف وجاهية الإثنين أو استئناف احتجاجات ميدانية «بلا سقوف»</td><td>مرجّح؛ تقاطع ملف المرفأ ونزع السلاح واليونيفيل يضع حكومة سلام تحت ضغط حاد</td></tr>
-<tr><td>حسم ملف قيادة الأمم المتحدة وتثبيت التحالفات الآسيوية</td><td>تصويت مجلس الأمن والجمعية العامة على كاثرين بولارد، ومسار تشكيل حكومة أو انتخابات مبكرة في ماليزيا</td><td>قائم؛ الفراغ القيادي الأممي والأزمات البرلمانية الآسيوية تبطئ الاستجابة للأزمات</td></tr>
-</tbody></table>
+<h2 id="sec-analysis">ز) التقدير (ليس خبراً)</h2>
+<div class="analysis-note"><p>يتحرك المشهد نحو «اختبار الخطوط الحمراء» في جبهتين: بحرياً ومنشآتياً بالخليج والبحر الأحمر عبر ضرب مرافق جدة وجازان وسفن هرمز رغم تذبذب برنت قرب 90 دولاراً، ومؤسسياً داخل المعسكر الغربي مع حجب أوروبا تفاصيل استخباراتية عن واشنطن واتساع الخرق الروسي قرب المياه الرومانية. <em>(تقدير تحليلي يستند لقراءات CSIS وChatham House وIISS وISW وليس خبراً).</em></p></div>
+<div class="table-wrap"><table><thead><tr><th>السيناريو</th><th>المؤشر الكاشف</th><th>القراءة</th></tr></thead><tbody><tr><td>عودة برنت فوق 93 دولاراً مع رد التحالف</td><td>ضربات نوعية للتحالف بالساحل الغربي أو تعطل صادرات بحرية</td><td>مرجّح مع حساسية الطاقة شتاءً وإغلاق الدوائر بإيران</td></tr><tr><td>تصعيد بحري روسي–أوروبي بالبحر الأسود</td><td>حوادث شحن قرب رومانيا وبلغاريا أو توسيع دوريات الناتو</td><td>قائم بعد اعتراض <code>F-16</code> لمسيّرة روسية</td></tr><tr><td>توتر أمني–قضائي في لبنان</td><td>صدور مذكرات توقيف وجاهية بملف المرفأ أو تجدد احتجاجات الكولا</td><td>مرجّح وسط ضغط ملف نزع السلاح واليونيفيل</td></tr></tbody></table></div>
 <hr>
-<h2>ح) المصادر</h2>
-<p><em>(أرقام الزيارات الثابتة من Press Gazette/Similarweb أيار 2026 حيث ذُكرت: BBC 894.7M، NYT 592.6M، الجزيرة 86.7M؛ الشعبية لا تعني الثقة).</em></p>
+<h2 id="sec-sources">ح) المصادر</h2>
+<details class="collapse-box"><summary>عرض فهرس المصادر الكامل</summary>
+<p><em>(أرقام الزيارات الثابتة من Press Gazette/Similarweb أيار 2026: BBC 894.7M، NYT 592.6M، الجزيرة 86.7M؛ الشعبية لا تعني الثقة).</em></p>
 <ol>
-<li>رويترز، أمن شركات الدفاع الأوروبية وكاثرين بولارد وأزمة ماليزيا وتثبيت الفائدة الصينية وانفجار منجم الهند وتايلاند وروسيا/رومانيا: <a href="https://www.reuters.com/world/">https://www.reuters.com/world/</a></li>
-<li>أ ب (AP News)، قمة ترامب وآيزنكوت وهتافات مؤتمر `Turning Point` وجسر القرم وبنغلاديش والفلبين وماليزيا والـBBC: <a href="https://apnews.com/">https://apnews.com/</a></li>
-<li>أ ف ب (AFP)، تطورات فرنسا ولبنان واليمن والشرق الأوسط (عبر فرانس 24 والمصادر المتطابقة): <a href="https://www.afp.com/">https://www.afp.com/</a></li>
-<li>هيئة UKMTO، التحذير البحري `256-26` وإصابة الناقلة وسفينة البضائع بمضيق هرمز: <a href="https://www.ukmto.org/">https://www.ukmto.org/</a></li>
-<li>CNBC (تغذية أسعار العقود والفوري `@LCO.1` و`@CL.1` و`XAU=`): <a href="https://www.cnbc.com/quotes/@LCO.1">https://www.cnbc.com/quotes/@LCO.1</a> · <a href="https://www.cnbc.com/quotes/@CL.1">https://www.cnbc.com/quotes/@CL.1</a> · <a href="https://www.cnbc.com/quotes/XAU=">https://www.cnbc.com/quotes/XAU=</a></li>
-<li>تداول السعودية، التقرير اليومي الرسمي لجلسة الأحد 20 كانون الأول 2026: <a href="https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html?date=2026-12-20">https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html?date=2026-12-20</a></li>
-<li>أرقام، المؤشر الحي المتأخر لتاسي الإثنين `9,965.36` وسياق صفقات مسار وميدغلف والجوف وأسلاك ونماء: <a href="https://www.argaam.com/">https://www.argaam.com/</a></li>
-<li>وكالة الأنباء السعودية (واس)، بيانات التحالف بقيادة السعودية حول اعتداءات جازان وجدة: <a href="https://www.spa.gov.sa/">https://www.spa.gov.sa/</a></li>
-<li>صحيفة سبق، بيان التحالف عن ميناء جازان وشركة خزين للغاز بجدة وإعادة فتح قنصلية فرنسا ببنغازي واستدعاء BMW وإنفاق البطاقات: <a href="https://sabq.org/">https://sabq.org/</a></li>
-<li>BBC وBBC عربي، صدامات تل أبيب ومظاهرة حزب الله في بيروت وجسر القرم ومذكرة الدبلوماسيين وأستراليا والفلبين والحالة الصحية لمحمد منير: <a href="https://www.bbc.com/news">https://www.bbc.com/news</a> · <a href="https://www.bbc.com/arabic">https://www.bbc.com/arabic</a></li>
-<li>الجزيرة نت، انفجار ناقلتي هرمز وتصريحات الخارجية الإيرانية ومذكرات توقيف مرفأ بيروت وتغطية القليوبية: <a href="https://www.aljazeera.net/">https://www.aljazeera.net/</a></li>
-<li>العربية، توقعات لقاء ترامب وآيزنكوت وتقرير إيران الصاروخي والكولا في بيروت والهبوط السوري بالقاهرة وحالة محمد منير وعلاج السرطان بالسودان وإغلاق الدمام: <a href="https://www.alarabiya.net/">https://www.alarabiya.net/</a></li>
-<li>سكاي نيوز عربية، الإغلاق الإيراني الشامل وتمديد FISA واتفاق الحدود ببغداد ونفي أربيل وتوقعات فيتش للإمارات ومشاورات كيغالي وشرطة غزة: <a href="https://www.skynewsarabia.com/">https://www.skynewsarabia.com/</a></li>
-<li>فرانس 24 عربي، سجن شابين بفرنسا وزيارة بارو لإسرائيل والقطاع وقتيل تظاهرة بيروت وجسر القرم وإل نينيو بالإكوادور: <a href="https://www.france24.com/ar/">https://www.france24.com/ar/</a></li>
-<li>الشرق الأوسط، تطورات جازان وجدة وإغلاق الطاقة بإيران والملف اللبناني واليمني: <a href="https://aawsat.com/">https://aawsat.com/</a></li>
-<li>يورونيوز عربي، انفجار صفادشت غرب طهران واتفاق بغداد وأربيل وأزمة الحريديم وتكاليف التأمين في هرمز وتحقيقات إيطاليا: <a href="https://arabic.euronews.com/">https://arabic.euronews.com/</a></li>
-<li>بوابة الأهرام والمصري اليوم والهيئة العامة للاستعلامات (SIS)، جولة مدبولي بمصنع العربي وسندات SAIB وخريطة الفيروسات التنفسية والطقس والانقلاب الشتوي وإدانة بولندا لهجمات البحر الأسود: <a href="https://gate.ahram.org.eg/">https://gate.ahram.org.eg/</a> · <a href="https://www.almasryalyoum.com/">https://www.almasryalyoum.com/</a> · <a href="https://www.sis.gov.eg/">https://www.sis.gov.eg/</a></li>
-<li>منظمة الصحة العالمية (WHO) والغارديان وواشنطن بوست ووول ستريت جورنال وكييف إندبندنت: إصابات MERS بالصين وتمديد FISA وحجب الاستخبارات الأوروبية ومساعدات كندا ومذكرة بريطانيا: <a href="https://www.who.int/">https://www.who.int/</a> · <a href="https://www.theguardian.com/">https://www.theguardian.com/</a> · <a href="https://kyivindependent.com/">https://kyivindependent.com/</a></li>
-<li>شبكة رصد (شبكة حرة)، الصفحة الرئيسية عبر متصفح الأداة: <a href="https://rassd.com/">https://rassd.com/</a></li>
-<li>وكالة أنباء الصين الرسمية (Xinhua) لتوثيق نص التبني الحوثي المنقول: <a href="https://english.news.cn/">https://english.news.cn/</a></li>
-<li>مراكز الفكر (للتقدير فقط): CSIS، Chatham House، IISS، ISW.</li>
-<li>Monid `anyapi /twitter.trends` (السعودية `asOfUtc: 1797840110` ومصر `asOfUtc: 1797840099`) + `sft /free/x/search` (سياق الوسوم).</li>
-<li>Monid `sft /free/reddit/subreddit-posts` (`r/worldnews` Hot وأرشيف الشهر) + متصفح الأداة لـ`r/popular/hot/` و`r/popular/top/?t=month`.</li>
-<li>Google Trends RSS الرسمي (SA، EG، US): <a href="https://trends.google.com/trending/rss?geo=SA">https://trends.google.com/trending/rss?geo=SA</a> · geo=EG · geo=US.</li>
-<li>CNN عربي ورووداو وأناضول (تغطية الشرق الأوسط والعراق وكوبا وUNDOF).</li>
-<li>بيانات الوكالات الدوائية والأممية (أوندوف، اليونيفيل، سنتكوم).</li>
+<li>رويترز: <a href="https://www.reuters.com/world/">https://www.reuters.com/world/</a></li>
+<li>أسوشيتد برس (AP): <a href="https://apnews.com/">https://apnews.com/</a></li>
+<li>أ ف ب (AFP): <a href="https://www.afp.com/">https://www.afp.com/</a></li>
+<li>هيئة UKMTO (التحذير البحري <code>256-26</code>): <a href="https://www.ukmto.org/">https://www.ukmto.org/</a></li>
+<li>CNBC (تغذية رويترز لبرنت وغرب تكساس والذهب): <a href="https://www.cnbc.com/quotes/@LCO.1">https://www.cnbc.com/quotes/@LCO.1</a> · <a href="https://www.cnbc.com/quotes/@CL.1">https://www.cnbc.com/quotes/@CL.1</a> · <a href="https://www.cnbc.com/quotes/XAU=">https://www.cnbc.com/quotes/XAU=</a></li>
+<li>تداول السعودية (التقرير الرسمي <code>2026-12-20</code>) وأرقام: <a href="https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html?date=2026-12-20">https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html?date=2026-12-20</a> · <a href="https://www.argaam.com/">https://www.argaam.com/</a></li>
+<li>وكالة الأنباء السعودية (واس) وصحيفة سبق: <a href="https://www.spa.gov.sa/">https://www.spa.gov.sa/</a> · <a href="https://sabq.org/">https://sabq.org/</a></li>
+<li>BBC وBBC عربي: <a href="https://www.bbc.com/news">https://www.bbc.com/news</a> · <a href="https://www.bbc.com/arabic">https://www.bbc.com/arabic</a></li>
+<li>الجزيرة نت والعربية وسكاي نيوز عربية والشرق الأوسط: <a href="https://www.aljazeera.net/">https://www.aljazeera.net/</a> · <a href="https://www.alarabiya.net/">https://www.alarabiya.net/</a> · <a href="https://www.skynewsarabia.com/">https://www.skynewsarabia.com/</a> · <a href="https://aawsat.com/">https://aawsat.com/</a></li>
+<li>فرانس 24 عربي ويورونيوز عربي: <a href="https://www.france24.com/ar/">https://www.france24.com/ar/</a> · <a href="https://arabic.euronews.com/">https://arabic.euronews.com/</a></li>
+<li>بوابة الأهرام والمصري اليوم والهيئة العامة للاستعلامات: <a href="https://gate.ahram.org.eg/">https://gate.ahram.org.eg/</a> · <a href="https://www.almasryalyoum.com/">https://www.almasryalyoum.com/</a> · <a href="https://www.sis.gov.eg/">https://www.sis.gov.eg/</a></li>
+<li>منظمة الصحة العالمية والغارديان وواشنطن بوست ووول ستريت جورنال وكييف إندبندنت: <a href="https://www.who.int/">https://www.who.int/</a> · <a href="https://www.theguardian.com/">https://www.theguardian.com/</a> · <a href="https://kyivindependent.com/">https://kyivindependent.com/</a></li>
+<li>شبكة رصد (شبكة حرة): <a href="https://rassd.com/">https://rassd.com/</a></li>
+<li>وكالة شينخوا (لنقل التبني الحوثي): <a href="https://english.news.cn/">https://english.news.cn/</a></li>
+<li>Google Trends RSS (SA، EG، US): <a href="https://trends.google.com/trending/rss?geo=SA">https://trends.google.com/trending/rss?geo=SA</a> · geo=EG · geo=US</li>
+<li>بيانات Monid للترند (X <code>anyapi</code>/<code>sft</code> وReddit <code>sft</code>) ومراكز الفكر (CSIS، Chatham House، IISS، ISW).</li>
 </ol>
+</details>
 <hr>
-<h2>ط) لم يُتحقق</h2>
+<h2 id="sec-unverified">ط) لم يُتحقق</h2>
 <ul>
-<li><strong>Euronext (برنت/WTI):</strong> صفحة سلع `live.euronext.com/en/markets/commodities` ما زالت تعيد HTTP 404 (عرضتها أداة `mrscraper` كصفحة 404)، فاعتُمِدت تغذية رويترز الحية المتأخرة عبر CNBC (`89.82` لبرنت و`81.01` لغرب تكساس) مع الإشارة لتسوية الجمعة الرسمية (`90.01` و`81.25`).</li>
-<li><strong>تاسي ليوم الإثنين 21 كانون الأول:</strong> جلسة التداول لا تزال مفتوحة عند وقت القطع (11:00 الرياض)، فلم يُنشر التقرير الرسمي ليوم 21 كانون الأول بعد؛ ولذا اعتُمد المؤشر الحي المتأخر من «أرقام» (`9,965.36`) وقائمتا المرتفعة والهابطة من التقرير الرسمي المكتمل لأمس الأحد (`?date=2026-12-20`) بعد جلبه عبر `Monid mrscraper` لوجود حجب Akamai على الطلب المباشر.</li>
-<li><strong>العربية وبوابة الأهرام ورويترز:</strong> واجهت الصفحات تحقق أمان/بروتوكول في الجلب المباشر وجُلبت عبر `Monid mrscraper` مع بقاء إجمالي الإنفاق تحت `0.006` دولار؛ بينما تعذر فتح `arabic.cnn.com` في متصفح الأداة بسبب خطأ `ERR_NETWORK_CHANGED`.</li>
-<li><strong>شبكة رصد (شبكة حرة):</strong> فُتحت الصفحة الرئيسية في متصفح الأداة (`rassd.com`)، وما زال أحدث منشور ظاهر عليها يعود إلى 3 تشرين الأول 2026 دون تحديثات لشهر كانون الأول 2026.</li>
-<li><strong>ريديت (`r/popular`):</strong> أعادت أداة `sft /free/reddit/subreddit-posts` خطأ `500 unavailable` لـ`r/popular` في خيارَي Hot وأرشيف الشهر، فجُلبت قوائم `r/popular/hot/` و`r/popular/top/?t=month` مباشرة عبر متصفح الأداة مع الإشارة إلى عدم توفر ترتيب نشاط رسمي مستقل.</li>
-<li><strong>ادعاءات غير مؤكدة مستقلاً:</strong> مزاعم الحوثيين بشأن استهداف محطة ضخ على خط أنابيب «شرق–غرب» وتأثر المنشآت السعودية، ومزاعم بغداد مقابل نفي أربيل بشأن اتفاق إدارة الحدود، وأسباب انفجار صفادشت غرب طهران بانتظار نتائج التحقيق الرسمي، وصحة التقارير الطبية المتضاربة حول الحالة الصحية للفنان محمد منير، ومدى تنفيذ مذكرات التوقيف في ملف مرفأ بيروت خلال جلسات الإثنين.</li>
+<li><strong>Euronext (برنت/WTI):</strong> صفحة السلع أعادت 404، فاعتُمدت تغذية رويترز الحية عبر CNBC وتسوية الجمعة الرسمية.</li>
+<li><strong>تاسي 21 كانون الأول:</strong> الجلسة مفتوحة عند القطع، فاعتُمد مؤشر «أرقام» الحي المتأخر وقائمتا التقرير الرسمي ليوم الأحد (<code>2026-12-20</code>) عبر <code>mrscraper</code>.</li>
+<li><strong>حجب تقني وشبكة رصد:</strong> جُلبت «العربية» و«الأهرام» و«رويترز» عبر <code>mrscraper</code>، وتعذر فتح <code>arabic.cnn.com</code> (<code>ERR_NETWORK_CHANGED</code>)، ولم تعرض «رصد» منشورات بعد 3 تشرين الأول 2026.</li>
+<li><strong>ادعاءات قيد التحقق:</strong> مزاعم الحوثيين بضرب خط «شرق–غرب»، وأسباب انفجار صفادشت، وتفاصيل الحالة الصحية لمحمد منير، ومآل مذكرات التوقيف بملف مرفأ بيروت.</li>
 </ul>
 <hr>
 <p><em>إحاطة OSINT تُنشر على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></em></p>
 <footer>منشور على GitHub Pages: <a href="https://7usien.github.io/osint/">https://7usien.github.io/osint/</a></footer>
 </div>
 <script>
-document.querySelectorAll('table[data-filters]').forEach(function(t){
-  var cols = t.dataset.filters.split(',').map(Number);
-  var rows = [].slice.call(t.tBodies[0].rows);
-  var active = {};
-  function tokens(cell){ return cell.textContent.split('/').map(function(x){return x.trim();}).filter(Boolean); }
-  function apply(){
-    rows.forEach(function(r){
-      var ok = cols.every(function(c){ return !active[c] || tokens(r.cells[c]).indexOf(active[c]) >= 0; });
-      r.style.display = ok ? '' : 'none';
-    });
+(function(){
+  // Theme persistence (light default)
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem('osint_theme') || 'light';
+  if (savedTheme === 'dark') root.setAttribute('data-theme', 'dark');
+  var themeBtn = document.getElementById('btn-theme');
+  function syncThemeLabel(){
+    if (!themeBtn) return;
+    themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️ نهاري' : '🌙 ليلي';
   }
-  cols.forEach(function(col){
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.onclick = function(){
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) { root.removeAttribute('data-theme'); localStorage.setItem('osint_theme', 'light'); }
+      else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('osint_theme', 'dark'); }
+      syncThemeLabel();
+    };
+  }
+
+  // Font size controls
+  var fs = parseFloat(localStorage.getItem('osint_fs') || '18');
+  if (isNaN(fs) || fs < 14 || fs > 24) fs = 18;
+  root.style.setProperty('--fs', fs + 'px');
+  var btnPlus = document.getElementById('btn-fs-up');
+  var btnMinus = document.getElementById('btn-fs-dn');
+  if (btnPlus) btnPlus.onclick = function(){ fs = Math.min(24, fs + 1.5); root.style.setProperty('--fs', fs + 'px'); localStorage.setItem('osint_fs', fs); };
+  if (btnMinus) btnMinus.onclick = function(){ fs = Math.max(14, fs - 1.5); root.style.setProperty('--fs', fs + 'px'); localStorage.setItem('osint_fs', fs); };
+
+  // Unified filters across all .news-card items
+  var cards = [].slice.call(document.querySelectorAll('.news-card'));
+  var mount = document.getElementById('unified-filters');
+  if (!cards.length || !mount) return;
+
+  var groups = [].slice.call(document.querySelectorAll('.news-group'));
+  var active = { country: null, type: null, status: null };
+
+  function tokens(val){
+    return (val || '').split('/').map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+
+  function collect(attr, ensureFirst){
     var seen = [];
-    rows.forEach(function(r){ tokens(r.cells[col]).forEach(function(v){ if(seen.indexOf(v) < 0) seen.push(v); }); });
-    var bar = document.createElement('div'); bar.className = 'filters';
-    var lab = document.createElement('span'); lab.className = 'flabel';
-    lab.textContent = t.tHead.rows[0].cells[col].textContent.trim() + ':';
-    bar.appendChild(lab);
-    ['الكل'].concat(seen).forEach(function(v, i){
-      var b = document.createElement('button'); b.textContent = v;
+    if (ensureFirst) seen.push(ensureFirst);
+    cards.forEach(function(c){
+      tokens(c.getAttribute('data-' + attr)).forEach(function(v){
+        if (seen.indexOf(v) < 0) seen.push(v);
+      });
+    });
+    return seen;
+  }
+
+  var countries = collect('country', 'مصر');
+  var types = collect('type', null);
+  var statuses = collect('status', null);
+
+  var panel = document.createElement('div');
+  panel.className = 'filter-panel';
+  var metaCount = document.createElement('span');
+  var emptyNotice = document.createElement('div');
+  emptyNotice.className = 'empty-filter';
+  emptyNotice.textContent = 'لا توجد أخبار مطابقة للتصفية المختارة حالياً.';
+
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var okC = !active.country || tokens(c.getAttribute('data-country')).indexOf(active.country) >= 0;
+      var okT = !active.type || tokens(c.getAttribute('data-type')).indexOf(active.type) >= 0;
+      var okS = !active.status || tokens(c.getAttribute('data-status')).indexOf(active.status) >= 0;
+      var ok = okC && okT && okS;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    groups.forEach(function(g){
+      var gCards = g.querySelectorAll('.news-card');
+      if (!gCards.length) return;
+      var any = [].some.call(gCards, function(c){ return c.style.display !== 'none'; });
+      g.style.display = any ? '' : 'none';
+    });
+    emptyNotice.style.display = shown === 0 ? 'block' : 'none';
+    metaCount.textContent = 'يعرض ' + shown + ' من أصل ' + cards.length + ' خبراً';
+  }
+
+  function addRow(label, key, items){
+    if (!items.length) return;
+    var row = document.createElement('div');
+    row.className = 'filter-row';
+    var lab = document.createElement('span');
+    lab.className = 'filter-label';
+    lab.textContent = label + ':';
+    row.appendChild(lab);
+    ['الكل'].concat(items).forEach(function(v, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = v;
       if (i === 0) b.classList.add('on');
+      b.dataset.val = i === 0 ? '' : v;
       b.onclick = function(){
-        [].forEach.call(bar.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+        [].forEach.call(row.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
         b.classList.add('on');
-        active[col] = (i === 0) ? null : v;
+        active[key] = (i === 0) ? null : v;
         apply();
       };
-      bar.appendChild(b);
+      row.appendChild(b);
     });
-    t.parentNode.insertBefore(bar, t);
-  });
-});
+    panel.appendChild(row);
+  }
+
+  addRow('البلد', 'country', countries);
+  addRow('التصنيف', 'type', types);
+  if (statuses.length > 1) addRow('الحالة', 'status', statuses);
+
+  var meta = document.createElement('div');
+  meta.className = 'filter-meta';
+  var reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'reset-btn';
+  reset.textContent = 'إعادة ضبط';
+  reset.onclick = function(){
+    active = { country: null, type: null, status: null };
+    [].forEach.call(panel.querySelectorAll('.filter-row'), function(row){
+      var btns = row.querySelectorAll('button');
+      [].forEach.call(btns, function(b, idx){
+        b.classList.toggle('on', idx === 0);
+      });
+    });
+    apply();
+  };
+  meta.appendChild(metaCount);
+  meta.appendChild(reset);
+  panel.appendChild(meta);
+
+  mount.appendChild(panel);
+  mount.appendChild(emptyNotice);
+  apply();
+})();
 </script>
 </body>
 </html>
